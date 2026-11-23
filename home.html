@@ -78,7 +78,6 @@
       z-index: 0;
     }
 
-    /* Robust image styling */
     .gallery-img {
       width: 100%;
       height: 100%;
@@ -106,8 +105,8 @@
 
   <iframe
     id="bgMusicPlayer"
-    width="0"
-    height="0"
+    width="1"
+    height="1"
     src="https://www.youtube.com/embed/LTphVIore3A?autoplay=1&mute=1&loop=1&playlist=LTphVIore3A&controls=0&modestbranding=1&rel=0&playsinline=1"
     title="Background music"
     frameborder="0"
@@ -124,22 +123,22 @@
           Kimberly <span class="italic font-light text-accentViolet">Angel</span>
         </h1>
         <p class="text-xs tracking-widest text-lavenderMuted uppercase mt-1">
-          <i class="fa-solid fa-sparkles text-accentViolet mr-1"></i> Visual Storyteller &amp; Fine Art Photography
+          <i class="fa-solid fa-wand-magic-sparkles text-accentViolet mr-1"></i> Visual Storyteller &amp; Fine Art Photography
         </p>
       </div>
 
       <div class="flex items-center gap-3">
-        <button id="unmuteMusicBtn" class="glass-btn px-4 py-2 rounded-full text-xs font-medium tracking-wide flex items-center gap-2 text-lavenderLight hover:text-white">
-          <i class="fa-solid fa-volume-high text-accentViolet text-sm"></i>
-          <span>Play Music</span>
+        <button id="toggleMusicBtn" class="glass-btn px-4 py-2 rounded-full text-xs font-medium tracking-wide flex items-center gap-2 text-lavenderLight hover:text-white">
+          <i id="musicIcon" class="fa-solid fa-volume-xmark text-accentViolet text-sm"></i>
+          <span id="musicLabel">Play Music</span>
         </button>
 
-        <a href="https://www.instagram.com/kimberlyangelx" target="_blank" rel="noopener" 
+        <a href="https://www.instagram.com/kimberlyangelx" target="_blank" rel="noopener noreferrer" 
            class="glass-btn p-2.5 rounded-full text-lavenderLight hover:text-white flex items-center justify-center w-10 h-10" 
            title="Visit Instagram Profile">
           <i class="fa-brands fa-instagram text-base"></i>
         </a>
-        <a href="https://www.facebook.com/kimberlyangelx" target="_blank" rel="noopener" 
+        <a href="https://www.facebook.com/kimberlyangelx" target="_blank" rel="noopener noreferrer" 
            class="glass-btn p-2.5 rounded-full text-lavenderLight hover:text-white flex items-center justify-center w-10 h-10"
            title="Visit Facebook Page">
           <i class="fa-brands fa-facebook-f text-base"></i>
@@ -206,11 +205,11 @@
       </p>
 
       <div class="flex justify-center items-center gap-4 flex-wrap">
-        <a href="https://www.instagram.com/kimberlyangelx" target="_blank" rel="noopener" 
+        <a href="https://www.instagram.com/kimberlyangelx" target="_blank" rel="noopener noreferrer" 
            class="px-6 py-3 rounded-full text-xs tracking-widest uppercase font-semibold text-white bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 transition-all duration-300 shadow-lg shadow-purple-900/40">
           <i class="fa-brands fa-instagram mr-2"></i> Follow @kimberlyangelx
         </a>
-        <a href="https://www.facebook.com/kimberlyangelx" target="_blank" rel="noopener" 
+        <a href="https://www.facebook.com/kimberlyangelx" target="_blank" rel="noopener noreferrer" 
            class="glass-btn px-6 py-3 rounded-full text-xs tracking-widest uppercase font-semibold text-lavenderLight hover:text-white">
           <i class="fa-brands fa-facebook mr-2"></i> Facebook Page
         </a>
@@ -220,49 +219,51 @@
     <footer class="py-8 border-t border-purple-900/20 text-center sm:flex sm:justify-between sm:items-center text-xs text-lavenderMuted">
       <p>© 2026 Kimberly Angel · All Magic Reserved</p>
       <div class="mt-4 sm:mt-0 flex justify-center gap-6">
-        <a href="https://www.instagram.com/kimberlyangelx" target="_blank" class="hover:text-accentViolet transition-colors">Instagram</a>
-        <a href="https://www.facebook.com/kimberlyangelx" target="_blank" class="hover:text-accentViolet transition-colors">Facebook</a>
+        <a href="https://www.instagram.com/kimberlyangelx" target="_blank" rel="noopener noreferrer" class="hover:text-accentViolet transition-colors">Instagram</a>
+        <a href="https://www.facebook.com/kimberlyangelx" target="_blank" rel="noopener noreferrer" class="hover:text-accentViolet transition-colors">Facebook</a>
       </div>
     </footer>
   </div>
 
+  <!-- Lightbox Modal -->
   <div id="lightboxModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/90 backdrop-blur-md transition-all duration-300">
-    <button id="closeLightbox" class="absolute top-5 right-5 text-lavenderMuted hover:text-white text-2xl w-10 h-10 flex items-center justify-center rounded-full glass-btn z-50">
+    <button id="closeLightbox" aria-label="Close lightbox" class="absolute top-5 right-5 text-lavenderMuted hover:text-white text-2xl w-10 h-10 flex items-center justify-center rounded-full glass-btn z-50">
       <i class="fa-solid fa-xmark"></i>
     </button>
 
-    <button id="prevLightbox" class="absolute left-4 top-1/2 -translate-y-1/2 text-white text-xl w-12 h-12 rounded-full glass-btn hidden sm:flex items-center justify-center z-50 hover:scale-110 transition-transform">
+    <button id="prevLightbox" aria-label="Previous photo" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 text-white text-lg sm:text-xl w-10 h-10 sm:w-12 sm:h-12 rounded-full glass-btn flex items-center justify-center z-50 hover:scale-110 transition-transform">
       <i class="fa-solid fa-chevron-left"></i>
     </button>
-    <button id="nextLightbox" class="absolute right-4 top-1/2 -translate-y-1/2 text-white text-xl w-12 h-12 rounded-full glass-btn hidden sm:flex items-center justify-center z-50 hover:scale-110 transition-transform">
+    <button id="nextLightbox" aria-label="Next photo" class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 text-white text-lg sm:text-xl w-10 h-10 sm:w-12 sm:h-12 rounded-full glass-btn flex items-center justify-center z-50 hover:scale-110 transition-transform">
       <i class="fa-solid fa-chevron-right"></i>
     </button>
 
     <div class="max-w-5xl w-full max-h-[90vh] glass-panel rounded-2xl overflow-hidden flex flex-col md:flex-row shadow-2xl border border-purple-500/20">
-      <div class="md:w-3/5 bg-black/60 flex items-center justify-center relative min-h-[300px] md:min-h-[500px]">
+      <div class="md:w-3/5 bg-black/60 flex items-center justify-center relative min-h-[260px] md:min-h-[500px]">
         <img id="lightboxImg" src="" alt="" class="max-h-[80vh] w-auto max-w-full object-contain p-2">
       </div>
 
-      <div class="md:w-2/5 p-6 flex flex-col justify-between bg-cardBg">
+      <div class="md:w-2/5 p-6 flex flex-col justify-between bg-cardBg overflow-y-auto">
         <div>
           <div class="flex items-center justify-between text-xs text-lavenderMuted mb-3">
             <span id="lightboxCategory" class="uppercase tracking-widest text-accentViolet font-semibold">Category</span>
             <span id="lightboxDate"><i class="fa-regular fa-clock mr-1"></i> Recent</span>
           </div>
 
-          <h3 id="lightboxTitle" class="font-serif text-2xl text-white font-normal mb-3">Title</h3>
+          <h3 id="lightboxTitle" class="font-serif text-2xl text-white font-normal mb-3 capitalize">Title</h3>
           <p id="lightboxCaption" class="text-sm text-lavenderMuted leading-relaxed mb-6 font-light">Caption description...</p>
 
           <div class="flex items-center gap-6 py-3 border-y border-purple-900/40 text-xs text-lavenderMuted">
-            <button id="lightboxLikeBtn" class="hover:text-red-400 transition-colors flex items-center gap-1.5">
-              <i class="fa-solid fa-heart text-red-400"></i> <strong id="lightboxLikes" class="text-white">0</strong> likes
+            <button id="lightboxLikeBtn" class="hover:text-red-400 transition-colors flex items-center gap-1.5 cursor-pointer">
+              <i id="lightboxLikeIcon" class="fa-solid fa-heart text-accentViolet"></i>
+              <strong id="lightboxLikes" class="text-white">0</strong> likes
             </button>
             <span><i class="fa-solid fa-comment text-indigo-400 mr-1.5"></i> <strong id="lightboxComments" class="text-white">0</strong> comments</span>
           </div>
         </div>
 
         <div class="mt-6 pt-4 border-t border-purple-900/30 flex flex-col gap-3">
-          <a id="lightboxIgLink" href="https://www.instagram.com/kimberlyangelx" target="_blank" rel="noopener" 
+          <a id="lightboxIgLink" href="https://www.instagram.com/kimberlyangelx" target="_blank" rel="noopener noreferrer" 
              class="w-full py-3 rounded-xl text-xs font-semibold text-center tracking-wider uppercase bg-gradient-to-r from-purple-600 to-indigo-600 text-white hover:opacity-95 transition-opacity">
             <i class="fa-brands fa-instagram mr-2"></i> View @kimberlyangelx Post
           </a>
@@ -276,12 +277,8 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'kimberly_angel_photos';
+    const STORAGE_KEY = 'kimberly_angel_photos_v2';
 
-    // ============================================================
-    // DEFAULT PHOTOS – using stable Unsplash images to prevent
-    // CDN blocking, guaranteeing they always display properly.
-    // ============================================================
     const DEFAULT_PHOTOS = [
       {
         id: '1',
@@ -292,7 +289,8 @@
         likes: 342,
         comments: 28,
         date: '2 days ago',
-        igUrl: 'https://www.instagram.com/kimberlyangelx'
+        igUrl: 'https://www.instagram.com/kimberlyangelx',
+        userLiked: false
       },
       {
         id: '2',
@@ -303,7 +301,8 @@
         likes: 512,
         comments: 45,
         date: '4 days ago',
-        igUrl: 'https://www.instagram.com/kimberlyangelx'
+        igUrl: 'https://www.instagram.com/kimberlyangelx',
+        userLiked: false
       },
       {
         id: '3',
@@ -314,7 +313,8 @@
         likes: 289,
         comments: 19,
         date: '1 week ago',
-        igUrl: 'https://www.instagram.com/kimberlyangelx'
+        igUrl: 'https://www.instagram.com/kimberlyangelx',
+        userLiked: false
       },
       {
         id: '4',
@@ -325,7 +325,8 @@
         likes: 620,
         comments: 54,
         date: '1 week ago',
-        igUrl: 'https://www.instagram.com/kimberlyangelx'
+        igUrl: 'https://www.instagram.com/kimberlyangelx',
+        userLiked: false
       },
       {
         id: '5',
@@ -336,7 +337,8 @@
         likes: 418,
         comments: 31,
         date: '2 weeks ago',
-        igUrl: 'https://www.instagram.com/kimberlyangelx'
+        igUrl: 'https://www.instagram.com/kimberlyangelx',
+        userLiked: false
       },
       {
         id: '6',
@@ -347,7 +349,8 @@
         likes: 730,
         comments: 62,
         date: '2 weeks ago',
-        igUrl: 'https://www.instagram.com/kimberlyangelx'
+        igUrl: 'https://www.instagram.com/kimberlyangelx',
+        userLiked: false
       },
       {
         id: '7',
@@ -358,7 +361,8 @@
         likes: 845,
         comments: 73,
         date: '3 weeks ago',
-        igUrl: 'https://www.instagram.com/kimberlyangelx'
+        igUrl: 'https://www.instagram.com/kimberlyangelx',
+        userLiked: false
       },
       {
         id: '8',
@@ -369,9 +373,13 @@
         likes: 395,
         comments: 26,
         date: '1 month ago',
-        igUrl: 'https://www.instagram.com/kimberlyangelx'
+        igUrl: 'https://www.instagram.com/kimberlyangelx',
+        userLiked: false
       }
     ];
+
+    // Clean up legacy broken key if present
+    localStorage.removeItem('kimberly_angel_photos');
 
     function loadPhotos() {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -382,7 +390,7 @@
             const valid = parsed.filter(p => p && p.image && typeof p.image === 'string' && p.image.length > 10);
             if (valid.length > 0) return valid;
           }
-        } catch(e) {}
+        } catch (e) {}
       }
       return JSON.parse(JSON.stringify(DEFAULT_PHOTOS));
     }
@@ -390,28 +398,44 @@
     function savePhotos(data) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-      } catch(e) {
+      } catch (e) {
         console.warn('Could not save photos to localStorage', e);
       }
     }
 
     let photosStore = loadPhotos();
     let currentCategory = 'all';
+    let displayedPhotos = [...photosStore];
     let currentLightboxIndex = 0;
 
     const galleryGrid = document.getElementById('galleryGrid');
     const lightboxModal = document.getElementById('lightboxModal');
     const feedStatusText = document.getElementById('feedStatusText');
 
-    document.getElementById('unmuteMusicBtn').addEventListener('click', () => {
+    // Background Music Toggle
+    let isMusicPlaying = false;
+    const toggleMusicBtn = document.getElementById('toggleMusicBtn');
+    const musicIcon = document.getElementById('musicIcon');
+    const musicLabel = document.getElementById('musicLabel');
+
+    toggleMusicBtn.addEventListener('click', () => {
       const iframe = document.getElementById('bgMusicPlayer');
-      if (iframe) {
-        iframe.src = iframe.src.replace('mute=1', 'mute=0');
+      if (!iframe) return;
+
+      isMusicPlaying = !isMusicPlaying;
+      if (isMusicPlaying) {
+        iframe.src = 'https://www.youtube.com/embed/LTphVIore3A?autoplay=1&mute=0&loop=1&playlist=LTphVIore3A&controls=0&modestbranding=1&rel=0&playsinline=1';
+        musicIcon.className = 'fa-solid fa-volume-high text-accentViolet text-sm';
+        musicLabel.textContent = 'Mute Music';
+      } else {
+        iframe.src = 'https://www.youtube.com/embed/LTphVIore3A?autoplay=1&mute=1&loop=1&playlist=LTphVIore3A&controls=0&modestbranding=1&rel=0&playsinline=1';
+        musicIcon.className = 'fa-solid fa-volume-xmark text-accentViolet text-sm';
+        musicLabel.textContent = 'Play Music';
       }
-      document.getElementById('unmuteMusicBtn').style.display = 'none';
     });
 
     function renderGallery(photosToDisplay) {
+      displayedPhotos = photosToDisplay;
       galleryGrid.innerHTML = '';
 
       if (!photosToDisplay || photosToDisplay.length === 0) {
@@ -424,13 +448,12 @@
         return;
       }
 
-      photosToDisplay.forEach((photo) => {
+      photosToDisplay.forEach((photo, filteredIndex) => {
         if (!photo || !photo.image) return;
 
-        const indexInStore = photosStore.findIndex(p => p.id === photo.id);
         const card = document.createElement('div');
         card.className = 'glass-panel rounded-2xl overflow-hidden glow-box group flex flex-col justify-between transition-all duration-300 transform hover:-translate-y-2 cursor-pointer';
-        card.onclick = () => openLightbox(indexInStore);
+        card.onclick = () => openLightbox(filteredIndex);
 
         const fallbackSrc = 'https://placehold.co/600x750/1d1727/b69aff?text=Photo+Unavailable';
 
@@ -447,7 +470,7 @@
               <p class="text-xs text-white/90 line-clamp-2">${photo.caption || ''}</p>
             </div>
 
-            <a href="${photo.igUrl || 'https://www.instagram.com/kimberlyangelx'}" target="_blank" rel="noopener" onclick="event.stopPropagation()"
+            <a href="${photo.igUrl || 'https://www.instagram.com/kimberlyangelx'}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
                class="absolute top-3 right-3 w-8 h-8 rounded-full glass-btn flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-auto" 
                title="View on Instagram">
               <i class="fa-brands fa-instagram text-xs"></i>
@@ -474,6 +497,18 @@
       });
     }
 
+    function updateLightboxLikeUI(photo) {
+      document.getElementById('lightboxLikes').innerText = photo.likes;
+      const icon = document.getElementById('lightboxLikeIcon');
+      if (photo.userLiked) {
+        icon.classList.remove('text-accentViolet');
+        icon.classList.add('text-red-500');
+      } else {
+        icon.classList.remove('text-red-500');
+        icon.classList.add('text-accentViolet');
+      }
+    }
+
     function toggleLike(id) {
       const p = photosStore.find(item => item.id === id);
       if (p) {
@@ -487,7 +522,7 @@
         savePhotos(photosStore);
         filterCategory(currentCategory);
         if (!lightboxModal.classList.contains('hidden')) {
-          document.getElementById('lightboxLikes').innerText = p.likes;
+          updateLightboxLikeUI(p);
         }
       }
     }
@@ -515,18 +550,20 @@
     });
 
     function openLightbox(index) {
+      if (!displayedPhotos.length) return;
       currentLightboxIndex = index;
-      const photo = photosStore[index];
+      const photo = displayedPhotos[index];
       if (!photo) return;
 
       document.getElementById('lightboxImg').src = photo.image;
+      document.getElementById('lightboxImg').alt = photo.title;
       document.getElementById('lightboxTitle').innerText = photo.title;
       document.getElementById('lightboxCategory').innerText = photo.category;
       document.getElementById('lightboxCaption').innerText = photo.caption;
-      document.getElementById('lightboxLikes').innerText = photo.likes;
       document.getElementById('lightboxComments').innerText = photo.comments;
-      document.getElementById('lightboxDate').innerText = photo.date;
+      document.getElementById('lightboxDate').innerHTML = `<i class="fa-regular fa-clock mr-1"></i> ${photo.date}`;
       document.getElementById('lightboxIgLink').href = photo.igUrl || 'https://www.instagram.com/kimberlyangelx';
+      updateLightboxLikeUI(photo);
 
       lightboxModal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
@@ -537,18 +574,25 @@
       document.body.style.overflow = '';
     }
 
+    document.getElementById('lightboxLikeBtn').addEventListener('click', () => {
+      const photo = displayedPhotos[currentLightboxIndex];
+      if (photo) toggleLike(photo.id);
+    });
+
     document.getElementById('closeLightbox').addEventListener('click', closeLightbox);
     lightboxModal.addEventListener('click', (e) => {
       if (e.target === lightboxModal) closeLightbox();
     });
 
     document.getElementById('prevLightbox').addEventListener('click', () => {
-      currentLightboxIndex = (currentLightboxIndex - 1 + photosStore.length) % photosStore.length;
+      if (!displayedPhotos.length) return;
+      currentLightboxIndex = (currentLightboxIndex - 1 + displayedPhotos.length) % displayedPhotos.length;
       openLightbox(currentLightboxIndex);
     });
 
     document.getElementById('nextLightbox').addEventListener('click', () => {
-      currentLightboxIndex = (currentLightboxIndex + 1) % photosStore.length;
+      if (!displayedPhotos.length) return;
+      currentLightboxIndex = (currentLightboxIndex + 1) % displayedPhotos.length;
       openLightbox(currentLightboxIndex);
     });
 
@@ -560,16 +604,21 @@
       }
     });
 
-    document.getElementById('copyShareLink').addEventListener('click', () => {
+    document.getElementById('copyShareLink').addEventListener('click', async () => {
       const src = document.getElementById('lightboxImg').src;
-      const dummy = document.createElement('input');
-      document.body.appendChild(dummy);
-      dummy.value = src;
-      dummy.select();
-      document.execCommand('copy');
-      document.body.removeChild(dummy);
-
       const btn = document.getElementById('copyShareLink');
+
+      try {
+        await navigator.clipboard.writeText(src);
+      } catch (err) {
+        const dummy = document.createElement('input');
+        document.body.appendChild(dummy);
+        dummy.value = src;
+        dummy.select();
+        document.execCommand('copy');
+        document.body.removeChild(dummy);
+      }
+
       btn.innerHTML = `<i class="fa-solid fa-check text-emerald-400 mr-2"></i> Copied!`;
       setTimeout(() => {
         btn.innerHTML = `<i class="fa-solid fa-share-nodes mr-2"></i> Copy Image Link`;
@@ -583,6 +632,7 @@
       feedStatusText.innerText = 'Reset to default @kimberlyangelx collection';
     });
 
+    // Particle & Sparkle Canvas
     const canvas = document.getElementById('particleCanvas');
     const ctx = canvas.getContext('2d');
     let particles = [];
@@ -678,13 +728,10 @@
       requestAnimationFrame(animateParticles);
     }
 
-    // Ensure localStorage is cleared of the old broken Instagram URLs
-    localStorage.removeItem('kimberly_angel_photos');
-
-    window.onload = function() {
+    window.addEventListener('DOMContentLoaded', () => {
       renderGallery(photosStore);
       animateParticles();
-    };
+    });
   </script>
 </body>
 </html>
