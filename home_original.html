@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kimberly Angel · Magic in the Everyday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0b0a0c;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(120, 80, 200, 0.08) 0%, transparent 30%),
+        radial-gradient(circle at 80% 70%, rgba(200, 150, 255, 0.06) 0%, transparent 35%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.01) 0px, rgba(255, 255, 255, 0.01) 2px, transparent 2px, transparent 8px);
+      font-family: 'Inter', sans-serif;
+      color: #ede7f6;
+      line-height: 1.5;
+      padding: 1.5rem 2rem 3rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    #sparkle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrapper {
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.8rem 0 1.2rem;
+      border-bottom: 1px solid rgba(210, 180, 255, 0.15);
+      margin-bottom: 2rem;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-size: 1.9rem;
+      letter-spacing: 2px;
+      color: #f0e9ff;
+      text-shadow: 0 0 12px rgba(200, 160, 255, 0.5);
+    }
+
+    .logo span {
+      font-style: italic;
+      font-weight: 300;
+      color: #d4bfff;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .nav-actions a {
+      color: #cfc1e6;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      letter-spacing: 0.5px;
+      font-size: 0.95rem;
+      font-weight: 300;
+    }
+
+    .nav-actions a:hover {
+      color: #ffffff;
+      text-shadow: 0 0 12px #c09aff;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin: 1.5rem 0 2.5rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-size: clamp(2.4rem, 8vw, 4.8rem);
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+      max-width: 900px;
+      color: #f5efff;
+      text-shadow: 0 0 30px rgba(160, 120, 255, 0.6);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 i {
+      font-style: italic;
+      font-weight: 300;
+      background: linear-gradient(135deg, #e3d4ff, #b69aff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero .subhead {
+      font-size: 1.05rem;
+      font-weight: 300;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #b7a6d9;
+      margin-top: 0.8rem;
+      border-top: 1px solid rgba(190, 150, 255, 0.3);
+      padding: 1.2rem 2rem 0;
+    }
+
+    .feed-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+      padding: 0.9rem 1.4rem;
+      border-radius: 999px;
+      background: rgba(24, 18, 36, 0.7);
+      border: 1px solid rgba(180, 140, 255, 0.18);
+      backdrop-filter: blur(6px);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #b8a6dc;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .filter-tab.active,
+    .filter-tab:hover {
+      color: #fff;
+      background: rgba(160, 115, 255, 0.2);
+      border-color: rgba(195, 160, 255, 0.45);
+    }
+
+    .sync-meta {
+      font-size: 0.82rem;
+      color: #b5a4d6;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 2rem 1.8rem;
+      margin: 1rem 0 3rem;
+    }
+
+    .photo-card {
+      background: rgba(22, 18, 30, 0.85);
+      border-radius: 24px;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.4s ease, border-color 0.3s;
+      border: 1px solid rgba(170, 130, 255, 0.16);
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.8);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(210, 170, 255, 0.55);
+      box-shadow: 0 28px 40px -12px #000000, 0 0 25px -2px rgba(180, 120, 255, 0.3);
+    }
+
+    .card-img {
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(145deg, #20192b, #2e1f3b);
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(200, 160, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .photo-card:hover .card-img img {
+      transform: scale(1.04);
+    }
+
+    .card-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 1.5rem;
+      text-align: center;
+      color: #c2b0e6;
+      font-size: 0.85rem;
+    }
+
+    .card-img.broken img {
+      display: none;
+    }
+
+    .card-img.broken .card-fallback {
+      display: flex;
+    }
+
+    .source-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(14, 11, 22, 0.8);
+      border: 1px solid rgba(200, 165, 255, 0.35);
+      color: #e6d8ff;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      backdrop-filter: blur(4px);
+    }
+
+    .card-info {
+      padding: 1.1rem 1.4rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .card-info .meta {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      color: #b8a2dd;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 6, 12, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: #161120;
+      border: 1px solid rgba(200, 165, 255, 0.3);
+      border-radius: 24px;
+      max-width: 640px;
+      width: 100%;
+      padding: 2rem;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      color: #cbbbe8;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .lightbox-img {
+      width: 100%;
+      max-height: 62vh;
+      object-fit: contain;
+      border-radius: 14px;
+      background: #0d0a14;
+      margin-bottom: 1rem;
+    }
+
+    .helper-text {
+      font-size: 0.78rem;
+      color: #9e8dc0;
+      line-height: 1.5;
+      word-break: break-all;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+      color: #fff;
+      border: none;
+      padding: 0.7rem 1.35rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #cbbbe8;
+      border: 1px solid rgba(190, 150, 255, 0.3);
+      padding: 0.7rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .footer {
+      margin-top: 2.5rem;
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: #8e7fb0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      border-top: 1px solid rgba(180, 140, 255, 0.15);
+      padding-top: 1.8rem;
+      width: 100%;
+    }
+
+    .footer a {
+      color: #b9a4e6;
+      text-decoration: none;
+      margin-left: 1rem;
+    }
+
+    @media (max-width: 700px) {
+      body { padding: 1rem 1.2rem 2rem; }
+      .feed-toolbar { border-radius: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="sparkle-canvas"></canvas>
+
+  <div class="wrapper">
+    <header class="header">
+      <div class="logo">Kimberly <span>Angel</span></div>
+      <div class="nav-actions">
+        <a href="https://www.facebook.com/kimberlyangelx" target="_blank" rel="noopener">
+          <i class="fab fa-facebook-f"></i><span>facebook</span>
+        </a>
+        <a href="https://www.instagram.com/kimberlyangelx" target="_blank" rel="noopener">
+          <i class="fab fa-instagram"></i><span>instagram</span>
+        </a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>finding the <i>magic</i><br>in everyday things</h1>
+      <div class="subhead">
+        <i class="fas fa-wand-magic-sparkles"></i>
+        ethereal · unique · modern
+        <i class="fas fa-wand-magic-sparkles"></i>
+      </div>
+    </section>
+
+    <div class="feed-toolbar">
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all" type="button">All</button>
+        <button class="filter-tab" data-filter="facebook" type="button">Facebook</button>
+      </div>
+      <div class="sync-meta" id="sync-status-text">9 photos loaded</div>
+    </div>
+
+    <main class="gallery" id="gallery-grid"></main>
+
+    <footer class="footer">
+      <div>© 2026 Kimberly Angel · all magic reserved</div>
+      <div>
+        <a href="https://www.facebook.com/kimberlyangelx" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i> fb</a>
+        <a href="https://www.instagram.com/kimberlyangelx" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> ig</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Photo preview">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <button class="close-modal" id="close-lightbox-btn" type="button" aria-label="Close">&times;</button>
+      </div>
+      <img id="lightbox-img" class="lightbox-img" alt="">
+      <p id="lightbox-meta" class="helper-text"></p>
+      <div class="modal-actions">
+        <a class="btn-secondary" id="lightbox-external-link" href="https://www.facebook.com/kimberlyangelx" target="_blank" rel="noopener">Open Facebook Profile</a>
+        <button class="btn-primary" id="lightbox-done-btn" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FEED_SETTINGS = {
+      facebookProfileUrl: "https://www.facebook.com/kimberlyangelx",
+      rssFeedUrl: "",
+      corsProxy: "",
+      pollIntervalMs: 300000
+    };
+
+    const INITIAL_PHOTOS = [
+      {
+        id: "fb-photo-01",
+        source: "facebook",
+        tag: "facebook upload",
+        imageUrl: "https://scontent-atl3-1.xx.fbcdn.net/v/t51.82787-15/928739528_18644420011003861_505391918790261388_n.webp?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s1440x1440&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=lmRZuyRAOKgQ7kNvwGPdJgf&_nc_oc=Adquwp5DnI0MtjQ2p16rLgoChQl8qVdZ3v3NKvagBK1jmaZUHE1CRUyEUxuxdp_maXQ&_nc_zt=23&_nc_ht=scontent-atl3-1.xx&_nc_gid=JQ4wxu1H0nJrMpuKPVYlEw&_nc_ss=7b3a8&oh=00_AQVtSc0BVA5nS3zkABmq7ajWHJ4OyITCfmVHTzRZp1AF-g&oe=6B122379",
+        link: "https://www.facebook.com/kimberlyangelx",
+        timestamp: 1732800001000
+      },
+      {
+        id: "fb-photo-02",
+        source: "facebook",
+        tag: "facebook upload",
+        imageUrl: "https://scontent-atl3-2.xx.fbcdn.net/v/t51.82787-15/932339655_18644420020003861_2724244346897381511_n.webp?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s1440x1440&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=sQ3cejrfTE0Q7kNvwGazEVq&_nc_oc=AdodjvQiVfiuhQjZccHunJDA-IPYweUZ8ZnGE4rshdeWiTRsYrAgQJgvY-2u6rT5p8k&_nc_zt=23&_nc_ht=scontent-atl3-2.xx&_nc_gid=J9C_WdqUwQpWt6xj5hUnKw&_nc_ss=7b3a8&oh=00_AQUtRRvcALhSzpe-cIHA9AEEYsgxYTKd8QMu6EozsiUX7Q&oe=6B11FE66",
+        link: "https://www.facebook.com/kimberlyangelx",
+        timestamp: 1732800002000
+      },
+      {
+        id: "fb-photo-03",
+        source: "facebook",
+        tag: "facebook upload",
+        imageUrl: "https://scontent-atl3-2.xx.fbcdn.net/v/t51.82787-15/930457310_18644420032003861_387561469676872268_n.webp?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s1440x1440&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=KbRtYhTtCusQ7kNvwGIima3&_nc_oc=AdrFQptlJkCG5BUZ3pxyYZCUZErAVq5b6_ZhJBMy0Q3R57x5M3tYFccB672cZzKu3K0&_nc_zt=23&_nc_ht=scontent-atl3-2.xx&_nc_gid=kKRWxzsXRbpG_M5dZ9IU6g&_nc_ss=7b3a8&oh=00_AQVh_x2VOLHPKTaWe6uKHmuDyLTJL5wKDiJJAz0RwVT_0g&oe=6B120C7F",
+        link: "https://www.facebook.com/kimberlyangelx",
+        timestamp: 1732800003000
+      },
+      {
+        id: "fb-photo-04",
+        source: "facebook",
+        tag: "facebook upload",
+        imageUrl: "https://scontent-atl3-2.xx.fbcdn.net/v/t51.82787-15/931883662_18644420059003861_2282875639291779681_n.webp?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s1440x1440&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=usztNxhvAtgQ7kNvwFVxOri&_nc_oc=AdqymnHKyPPH_QwIafAXdQHax7MeMTOiMTVB0CQzlSGLaTzgie_FpIqiZvRjQpR2UaA&_nc_zt=23&_nc_ht=scontent-atl3-2.xx&_nc_gid=ejVfLT3qQtfmrRGZ1NCLVA&_nc_ss=7b3a8&oh=00_AQUnBXKerLZtteI8DUsoLIc088_rwK5d5dtywnSq4F7UIA&oe=6B120766",
+        link: "https://www.facebook.com/kimberlyangelx",
+        timestamp: 1732800004000
+      },
+      {
+        id: "fb-photo-05",
+        source: "facebook",
+        tag: "facebook upload",
+        imageUrl: "https://scontent-atl3-1.xx.fbcdn.net/v/t51.82787-15/933985327_18644420086003861_4982717769120061664_n.webp?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s1440x1440&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=Yh0GMZfGGF4Q7kNvwH4fenq&_nc_oc=AdqXUiE-zkEjO7vwE782ido6V5_n7rucKWLHDikShXjwTny_ll57puiwtMEZteebzV0&_nc_zt=23&_nc_ht=scontent-atl3-1.xx&_nc_gid=WVZWBqYmw2J05jeqzmu4eQ&_nc_ss=7b3a8&oh=00_AQXtkpB7MlZ8ay1Rg9JgjSy9JxdsY62nAn0jCxerBkoWsw&oe=6B1218E2",
+        link: "https://www.facebook.com/kimberlyangelx",
+        timestamp: 1732800005000
+      },
+      {
+        id: "fb-photo-06",
+        source: "facebook",
+        tag: "facebook upload",
+        imageUrl: "https://scontent-atl3-1.xx.fbcdn.net/v/t51.82787-15/935564460_18644420113003861_4696133301340748809_n.webp?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s1440x1440&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=G2ZDnDef4rwQ7kNvwGIj7oa&_nc_oc=AdrV-HgDRWd7QQ09SNyulxgyNPLwqiKQO3vOtNYumhHJE2W3mU6iDA8tpQmlibFzbAI&_nc_zt=23&_nc_ht=scontent-atl3-1.xx&_nc_gid=_ExZVw458LBYjqyim3co4w&_nc_ss=7b3a8&oh=00_AQWqnMXEO5z8-bcRH0TPXG4KIpCNm90u18G_xwJGEUiLEQ&oe=6B120EE7",
+        link: "https://www.facebook.com/kimberlyangelx",
+        timestamp: 1732800006000
+      },
+      {
+        id: "fb-photo-07",
+        source: "facebook",
+        tag: "facebook upload",
+        imageUrl: "https://scontent-atl3-1.xx.fbcdn.net/v/t51.82787-15/933985327_18644420086003861_4982717769120061664_n.webp?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s1440x1440&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=Yh0GMZfGGF4Q7kNvwH4fenq&_nc_oc=AdqXUiE-zkEjO7vwE782ido6V5_n7rucKWLHDikShXjwTny_ll57puiwtMEZteebzV0&_nc_zt=23&_nc_ht=scontent-atl3-1.xx&_nc_gid=WVZWBqYmw2J05jeqzmu4eQ&_nc_ss=7b3a8&oh=00_AQXtkpB7MlZ8ay1Rg9JgjSy9JxdsY62nAn0jCxerBkoWsw&oe=6B1218E2",
+        link: "https://www.facebook.com/kimberlyangelx",
+        timestamp: 1732800007000
+      },
+      {
+        id: "fb-photo-08",
+        source: "facebook",
+        tag: "facebook upload",
+        imageUrl: "https://scontent-atl3-1.xx.fbcdn.net/v/t51.82787-15/933702306_18644420140003861_5850919735560912837_n.webp?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s1440x1440&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=faETkq4se5YQ7kNvwHBMV58&_nc_oc=AdqX2BRPegbSxoXG0_QCM0nublKqpPn1cYP5QSSq6h1n-BpNPz_Y0MBSzm7X3FWNPmk&_nc_zt=23&_nc_ht=scontent-atl3-1.xx&_nc_gid=Fj4OiC5MH_MmCp7B4dWcSA&_nc_ss=7b3a8&oh=00_AQWzGII-wNUGuV7EIT1vvPqO48b-0fXrIoHd9Oj1bcK5Lg&oe=6B121E46",
+        link: "https://www.facebook.com/kimberlyangelx",
+        timestamp: 1732800008000
+      },
+      {
+        id: "fb-photo-09",
+        source: "facebook",
+        tag: "facebook upload",
+        imageUrl: "https://scontent-atl3-2.xx.fbcdn.net/v/t51.82787-15/936621182_18644420179003861_7574005455874791145_n.webp?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s1440x1440&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=3JSqWRZUqlIQ7kNvwFjcw7h&_nc_oc=AdpRh8OwNWIy8wib31lB1YkxYHb_DazXm6F8TcYcoFsY35kE9CR57gT_LS2zmG8zP3E&_nc_zt=23&_nc_ht=scontent-atl3-2.xx&_nc_gid=56jOOvukBDglS_anz6Tvkg&_nc_ss=7b3a8&oh=00_AQVKNpZ1pZ_PCH4xD_K12bVmTwWETARJS_sYA6N7ZkRPeA&oe=6B12068C",
+        link: "https://www.facebook.com/kimberlyangelx",
+        timestamp: 1732800009000
+      }
+    ];
+
+    let photos = [...INITIAL_PHOTOS];
+    let activeFilter = "all";
+
+    function escapeHtml(text) {
+      return String(text).replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
+    }
+
+    function openLightbox(item, index) {
+      const img = document.getElementById("lightbox-img");
+      img.src = item.imageUrl;
+      img.alt = `Photo ${String(index + 1).padStart(2, "0")}`;
+      document.getElementById("lightbox-meta").textContent = item.imageUrl;
+      document.getElementById("lightbox-external-link").href = item.link || FEED_SETTINGS.facebookProfileUrl;
+      document.getElementById("lightbox-modal").classList.add("open");
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById("gallery-grid");
+      const visible = activeFilter === "all"
+        ? photos
+        : photos.filter((item) => item.source === activeFilter);
+
+      document.getElementById("sync-status-text").textContent = `${visible.length} photo(s)`;
+      grid.innerHTML = "";
+
+      visible.forEach((item, index) => {
+        const label = `Photo ${String(index + 1).padStart(2, "0")}`;
+        const card = document.createElement("article");
+        card.className = "photo-card";
+        card.innerHTML = `
+          <div class="card-img">
+            <img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(label)}" loading="lazy">
+            <div class="card-fallback">
+              <i class="fas fa-image"></i>
+              <span>Image link expired or blocked</span>
+            </div>
+            <span class="source-badge">
+              <i class="fab fa-facebook-f"></i>
+              ${escapeHtml(item.source)}
+            </span>
+          </div>
+          <div class="card-info">
+            <div class="meta">
+              <span><i class="fas fa-camera"></i> ${escapeHtml(item.tag)}</span>
+              <span>${String(index + 1).padStart(2, "0")}</span>
+            </div>
+          </div>
+        `;
+
+        const imgEl = card.querySelector("img");
+        const boxEl = card.querySelector(".card-img");
+        imgEl.addEventListener("error", () => boxEl.classList.add("broken"));
+        card.addEventListener("click", () => openLightbox(item, index));
+        grid.appendChild(card);
+      });
+    }
+
+    function extractImageUrl(itemEl) {
+      for (const node of itemEl.getElementsByTagName("*")) {
+        const tag = node.nodeName.toLowerCase();
+        if ((tag === "media:content" || tag === "media:thumbnail" || tag === "enclosure") && node.getAttribute("url")) {
+          const url = node.getAttribute("url");
+          const mime = node.getAttribute("type") || "";
+          if (!mime || mime.startsWith("image/") || /\.(jpe?g|png|webp|gif)/i.test(url)) {
+            return url;
+          }
+        }
+      }
+      const html =
+        itemEl.getElementsByTagName("content:encoded")[0]?.textContent ||
+        itemEl.querySelector("description")?.textContent ||
+        "";
+      if (html) {
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        const img = doc.querySelector("img[src]");
+        if (img) return img.getAttribute("src");
+      }
+      return null;
+    }
+
+    async function pollBackgroundRss() {
+      if (!FEED_SETTINGS.rssFeedUrl) return;
+      try {
+        const target = FEED_SETTINGS.corsProxy
+          ? `${FEED_SETTINGS.corsProxy}${encodeURIComponent(FEED_SETTINGS.rssFeedUrl)}`
+          : FEED_SETTINGS.rssFeedUrl;
+        const res = await fetch(target);
+        if (!res.ok) return;
+        const xml = await res.text();
+        const doc = new DOMParser().parseFromString(xml, "application/xml");
+        if (doc.querySelector("parsererror")) return;
+
+        const map = new Map(photos.map((p) => [p.id, p]));
+        for (const item of doc.querySelectorAll("item, entry")) {
+          const imageUrl = extractImageUrl(item);
+          if (!imageUrl) continue;
+          const guid =
+            item.querySelector("guid")?.textContent?.trim() ||
+            item.querySelector("id")?.textContent?.trim() ||
+            imageUrl;
+          const id = `rss:${guid}`;
+          if (!map.has(id)) {
+            map.set(id, {
+              id,
+              source: "facebook",
+              tag: "facebook upload",
+              imageUrl,
+              link: item.querySelector("link")?.textContent?.trim() || FEED_SETTINGS.facebookProfileUrl,
+              timestamp: Date.now()
+            });
+          }
+        }
+        photos = Array.from(map.values()).sort((a, b) => b.timestamp - a.timestamp);
+        renderGallery();
+      } catch {
+        // Silent background poll failure
+      }
+    }
+
+    const lightboxModal = document.getElementById("lightbox-modal");
+    document.getElementById("close-lightbox-btn").addEventListener("click", () => lightboxModal.classList.remove("open"));
+    document.getElementById("lightbox-done-btn").addEventListener("click", () => lightboxModal.classList.remove("open"));
+
+    document.querySelectorAll(".filter-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderGallery();
+      });
+    });
+
+    (function startSparkles() {
+      const canvas = document.getElementById("sparkle-canvas");
+      const ctx = canvas.getContext("2d");
+      let sprites = [];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      function makeSprite() {
+        return {
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: 3 + Math.random() * 4.5,
+          age: 0,
+          lifespan: 120 + Math.random() * 140
+        };
+      }
+
+      for (let i = 0; i < 24; i++) {
+        const s = makeSprite();
+        s.age = Math.random() * s.lifespan;
+        sprites.push(s);
+      }
+
+      function drawStar(x, y, r, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.fillStyle = `rgba(225, 200, 255, ${alpha})`;
+        ctx.shadowColor = "rgba(195, 155, 255, 0.85)";
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.moveTo(0, -r);
+        ctx.quadraticCurveTo(0, 0, r, 0);
+        ctx.quadraticCurveTo(0, 0, 0, r);
+        ctx.quadraticCurveTo(0, 0, -r, 0);
+        ctx.quadraticCurveTo(0, 0, 0, -r);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function frame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < sprites.length; i++) {
+          const s = sprites[i];
+          s.age++;
+          if (s.age >= s.lifespan) {
+            sprites[i] = makeSprite();
+            continue;
+          }
+          const t = s.age / s.lifespan;
+          const alpha = Math.sin(t * Math.PI) * 0.75;
+          drawStar(s.x, s.y, s.radius * (0.7 + 0.3 * Math.sin(t * Math.PI)), alpha);
+        }
+        requestAnimationFrame(frame);
+      }
+      frame();
+    })();
+
+    renderGallery();
+    pollBackgroundRss();
+    setInterval(pollBackgroundRss, FEED_SETTINGS.pollIntervalMs);
+  </script>
+</body>
+</html>
