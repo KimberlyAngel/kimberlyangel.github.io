@@ -267,19 +267,10 @@
     }
 
     .card-info {
-      padding: 1.25rem 1.4rem 1.4rem;
+      padding: 1.1rem 1.4rem 1.3rem;
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
-      flex: 1;
-      justify-content: space-between;
-    }
-
-    .card-info h3 {
-      font-family: 'Playfair Display', serif;
-      font-weight: 400;
-      font-size: 1.25rem;
-      color: #f0e6ff;
+      justify-content: center;
     }
 
     .card-info .meta {
@@ -290,7 +281,6 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 0.4rem;
     }
 
     .modal-backdrop {
@@ -323,15 +313,9 @@
 
     .modal-header {
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
-      margin-bottom: 1.2rem;
-    }
-
-    .modal-header h2 {
-      font-family: 'Playfair Display', serif;
-      font-weight: 400;
-      font-size: 1.55rem;
+      margin-bottom: 0.8rem;
     }
 
     .close-modal {
@@ -457,10 +441,9 @@
   </div>
 
   <!-- Lightbox Modal -->
-  <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+  <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Photo preview">
     <div class="modal-panel">
       <div class="modal-header">
-        <h2 id="lightbox-title"></h2>
         <button class="close-modal" id="close-lightbox-btn" type="button" aria-label="Close">&times;</button>
       </div>
       <img id="lightbox-img" class="lightbox-img" alt="">
@@ -475,8 +458,8 @@
   <script>
     const FEED_SETTINGS = {
       facebookProfileUrl: "https://www.facebook.com/kimberlyangelx",
-      rssFeedUrl: "", // Optional RSS XML feed URL for automatic background updates
-      corsProxy: "",  // Optional CORS proxy prefix if needed by the RSS host
+      rssFeedUrl: "",
+      corsProxy: "",
       pollIntervalMs: 300000
     };
 
@@ -484,7 +467,6 @@
       {
         id: "fb-photo-01",
         source: "facebook",
-        title: "whispering dusk",
         tag: "facebook upload",
         imageUrl: "https://scontent-atl3-1.xx.fbcdn.net/v/t51.82787-15/928739528_18644420011003861_505391918790261388_n.webp?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s1440x1440&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=lmRZuyRAOKgQ7kNvwGPdJgf&_nc_oc=Adquwp5DnI0MtjQ2p16rLgoChQl8qVdZ3v3NKvagBK1jmaZUHE1CRUyEUxuxdp_maXQ&_nc_zt=23&_nc_ht=scontent-atl3-1.xx&_nc_gid=JQ4wxu1H0nJrMpuKPVYlEw&_nc_ss=7b3a8&oh=00_AQVtSc0BVA5nS3zkABmq7ajWHJ4OyITCfmVHTzRZp1AF-g&oe=6B122379",
         link: "https://www.facebook.com/kimberlyangelx",
@@ -493,7 +475,6 @@
       {
         id: "fb-photo-02",
         source: "facebook",
-        title: "feather & light",
         tag: "facebook upload",
         imageUrl: "https://scontent-atl3-2.xx.fbcdn.net/v/t51.82787-15/932339655_18644420020003861_2724244346897381511_n.webp?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s1440x1440&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=sQ3cejrfTE0Q7kNvwGazEVq&_nc_oc=AdodjvQiVfiuhQjZccHunJDA-IPYweUZ8ZnGE4rshdeWiTRsYrAgQJgvY-2u6rT5p8k&_nc_zt=23&_nc_ht=scontent-atl3-2.xx&_nc_gid=J9C_WdqUwQpWt6xj5hUnKw&_nc_ss=7b3a8&oh=00_AQUtRRvcALhSzpe-cIHA9AEEYsgxYTKd8QMu6EozsiUX7Q&oe=6B11FE66",
         link: "https://www.facebook.com/kimberlyangelx",
@@ -502,7 +483,6 @@
       {
         id: "fb-photo-03",
         source: "facebook",
-        title: "the hidden key",
         tag: "facebook upload",
         imageUrl: "https://scontent-atl3-2.xx.fbcdn.net/v/t51.82787-15/930457310_18644420032003861_387561469676872268_n.webp?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s1440x1440&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=KbRtYhTtCusQ7kNvwGIima3&_nc_oc=AdrFQptlJkCG5BUZ3pxyYZCUZErAVq5b6_ZhJBMy0Q3R57x5M3tYFccB672cZzKu3K0&_nc_zt=23&_nc_ht=scontent-atl3-2.xx&_nc_gid=kKRWxzsXRbpG_M5dZ9IU6g&_nc_ss=7b3a8&oh=00_AQVh_x2VOLHPKTaWe6uKHmuDyLTJL5wKDiJJAz0RwVT_0g&oe=6B120C7F",
         link: "https://www.facebook.com/kimberlyangelx",
@@ -511,7 +491,6 @@
       {
         id: "fb-photo-04",
         source: "facebook",
-        title: "quiet observer",
         tag: "facebook upload",
         imageUrl: "https://scontent-atl3-2.xx.fbcdn.net/v/t51.82787-15/931883662_18644420059003861_2282875639291779681_n.webp?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s1440x1440&_nc_cat=103&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=usztNxhvAtgQ7kNvwFVxOri&_nc_oc=AdqymnHKyPPH_QwIafAXdQHax7MeMTOiMTVB0CQzlSGLaTzgie_FpIqiZvRjQpR2UaA&_nc_zt=23&_nc_ht=scontent-atl3-2.xx&_nc_gid=ejVfLT3qQtfmrRGZ1NCLVA&_nc_ss=7b3a8&oh=00_AQUnBXKerLZtteI8DUsoLIc088_rwK5d5dtywnSq4F7UIA&oe=6B120766",
         link: "https://www.facebook.com/kimberlyangelx",
@@ -520,7 +499,6 @@
       {
         id: "fb-photo-05",
         source: "facebook",
-        title: "stillness in time",
         tag: "facebook upload",
         imageUrl: "https://scontent-atl3-1.xx.fbcdn.net/v/t51.82787-15/933985327_18644420086003861_4982717769120061664_n.webp?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s1440x1440&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=Yh0GMZfGGF4Q7kNvwH4fenq&_nc_oc=AdqXUiE-zkEjO7vwE782ido6V5_n7rucKWLHDikShXjwTny_ll57puiwtMEZteebzV0&_nc_zt=23&_nc_ht=scontent-atl3-1.xx&_nc_gid=WVZWBqYmw2J05jeqzmu4eQ&_nc_ss=7b3a8&oh=00_AQXtkpB7MlZ8ay1Rg9JgjSy9JxdsY62nAn0jCxerBkoWsw&oe=6B1218E2",
         link: "https://www.facebook.com/kimberlyangelx",
@@ -529,7 +507,6 @@
       {
         id: "fb-photo-06",
         source: "facebook",
-        title: "everyday bloom",
         tag: "facebook upload",
         imageUrl: "https://scontent-atl3-1.xx.fbcdn.net/v/t51.82787-15/935564460_18644420113003861_4696133301340748809_n.webp?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s1440x1440&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=G2ZDnDef4rwQ7kNvwGIj7oa&_nc_oc=AdrV-HgDRWd7QQ09SNyulxgyNPLwqiKQO3vOtNYumhHJE2W3mU6iDA8tpQmlibFzbAI&_nc_zt=23&_nc_ht=scontent-atl3-1.xx&_nc_gid=_ExZVw458LBYjqyim3co4w&_nc_ss=7b3a8&oh=00_AQWqnMXEO5z8-bcRH0TPXG4KIpCNm90u18G_xwJGEUiLEQ&oe=6B120EE7",
         link: "https://www.facebook.com/kimberlyangelx",
@@ -538,7 +515,6 @@
       {
         id: "fb-photo-07",
         source: "facebook",
-        title: "silver hour",
         tag: "facebook upload",
         imageUrl: "https://scontent-atl3-1.xx.fbcdn.net/v/t51.82787-15/933985327_18644420086003861_4982717769120061664_n.webp?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s1440x1440&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=Yh0GMZfGGF4Q7kNvwH4fenq&_nc_oc=AdqXUiE-zkEjO7vwE782ido6V5_n7rucKWLHDikShXjwTny_ll57puiwtMEZteebzV0&_nc_zt=23&_nc_ht=scontent-atl3-1.xx&_nc_gid=WVZWBqYmw2J05jeqzmu4eQ&_nc_ss=7b3a8&oh=00_AQXtkpB7MlZ8ay1Rg9JgjSy9JxdsY62nAn0jCxerBkoWsw&oe=6B1218E2",
         link: "https://www.facebook.com/kimberlyangelx",
@@ -547,7 +523,6 @@
       {
         id: "fb-photo-08",
         source: "facebook",
-        title: "velvet twilight",
         tag: "facebook upload",
         imageUrl: "https://scontent-atl3-1.xx.fbcdn.net/v/t51.82787-15/933702306_18644420140003861_5850919735560912837_n.webp?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s1440x1440&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=faETkq4se5YQ7kNvwHBMV58&_nc_oc=AdqX2BRPegbSxoXG0_QCM0nublKqpPn1cYP5QSSq6h1n-BpNPz_Y0MBSzm7X3FWNPmk&_nc_zt=23&_nc_ht=scontent-atl3-1.xx&_nc_gid=Fj4OiC5MH_MmCp7B4dWcSA&_nc_ss=7b3a8&oh=00_AQWzGII-wNUGuV7EIT1vvPqO48b-0fXrIoHd9Oj1bcK5Lg&oe=6B121E46",
         link: "https://www.facebook.com/kimberlyangelx",
@@ -556,7 +531,6 @@
       {
         id: "fb-photo-09",
         source: "facebook",
-        title: "midnight prism",
         tag: "facebook upload",
         imageUrl: "https://scontent-atl3-2.xx.fbcdn.net/v/t51.82787-15/936621182_18644420179003861_7574005455874791145_n.webp?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s1440x1440&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=3JSqWRZUqlIQ7kNvwFjcw7h&_nc_oc=AdpRh8OwNWIy8wib31lB1YkxYHb_DazXm6F8TcYcoFsY35kE9CR57gT_LS2zmG8zP3E&_nc_zt=23&_nc_ht=scontent-atl3-2.xx&_nc_gid=56jOOvukBDglS_anz6Tvkg&_nc_ss=7b3a8&oh=00_AQVKNpZ1pZ_PCH4xD_K12bVmTwWETARJS_sYA6N7ZkRPeA&oe=6B12068C",
         link: "https://www.facebook.com/kimberlyangelx",
@@ -577,11 +551,10 @@
       }[ch]));
     }
 
-    function openLightbox(item) {
-      document.getElementById("lightbox-title").textContent = item.title;
+    function openLightbox(item, index) {
       const img = document.getElementById("lightbox-img");
       img.src = item.imageUrl;
-      img.alt = item.title;
+      img.alt = `Photo ${String(index + 1).padStart(2, "0")}`;
       document.getElementById("lightbox-meta").textContent = item.imageUrl;
       document.getElementById("lightbox-external-link").href = item.link || FEED_SETTINGS.facebookProfileUrl;
       document.getElementById("lightbox-modal").classList.add("open");
@@ -597,11 +570,12 @@
       grid.innerHTML = "";
 
       visible.forEach((item, index) => {
+        const label = `Photo ${String(index + 1).padStart(2, "0")}`;
         const card = document.createElement("article");
         card.className = "photo-card";
         card.innerHTML = `
           <div class="card-img">
-            <img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.title)}" loading="lazy">
+            <img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(label)}" loading="lazy">
             <div class="card-fallback">
               <i class="fas fa-image"></i>
               <span>Image link expired or blocked</span>
@@ -612,7 +586,6 @@
             </span>
           </div>
           <div class="card-info">
-            <h3>${escapeHtml(item.title)}</h3>
             <div class="meta">
               <span><i class="fas fa-camera"></i> ${escapeHtml(item.tag)}</span>
               <span>${String(index + 1).padStart(2, "0")}</span>
@@ -623,7 +596,7 @@
         const imgEl = card.querySelector("img");
         const boxEl = card.querySelector(".card-img");
         imgEl.addEventListener("error", () => boxEl.classList.add("broken"));
-        card.addEventListener("click", () => openLightbox(item));
+        card.addEventListener("click", () => openLightbox(item, index));
         grid.appendChild(card);
       });
     }
@@ -676,7 +649,6 @@
             map.set(id, {
               id,
               source: "facebook",
-              title: item.querySelector("title")?.textContent?.trim() || "New Facebook Upload",
               tag: "facebook upload",
               imageUrl,
               link: item.querySelector("link")?.textContent?.trim() || FEED_SETTINGS.facebookProfileUrl,
