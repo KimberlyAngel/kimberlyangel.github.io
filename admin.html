@@ -3,797 +3,533 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Editor · Kimberly Angel Portfolio</title>
-  <!-- Google Fonts & FontAwesome -->
+  <title>Admin · Kimberly Angel · Magic in the Everyday</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brandDark: '#0a0810',
-            cardBg: 'rgba(23, 18, 35, 0.75)',
-            accentViolet: '#b69aff',
-            accentGlow: 'rgba(182, 154, 255, 0.35)',
-            lavenderLight: '#ede7f6',
-            lavenderMuted: '#9e8fb9'
-          },
-          fontFamily: {
-            serif: ['"Playfair Display"', 'serif'],
-            sans: ['"Inter"', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-
   <style>
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #0a0810; }
-    ::-webkit-scrollbar-thumb { background: #2a203e; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #4a386c; }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      background-color: #0a0810;
-      background-image: 
-        radial-gradient(circle at 15% 20%, rgba(140, 90, 240, 0.12) 0%, transparent 40%),
-        radial-gradient(circle at 85% 65%, rgba(200, 150, 255, 0.1) 0%, transparent 45%),
-        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.005) 0px, rgba(255, 255, 255, 0.005) 2px, transparent 2px, transparent 10px);
-      background-attachment: fixed;
+      background-color: #0b0a0c;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(120, 80, 200, 0.08) 0%, transparent 30%),
+        radial-gradient(circle at 80% 70%, rgba(200, 150, 255, 0.06) 0%, transparent 35%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.01) 0px, rgba(255, 255, 255, 0.01) 2px, transparent 2px, transparent 8px);
       font-family: 'Inter', sans-serif;
       color: #ede7f6;
+      line-height: 1.5;
+      padding: 1.5rem 2rem 3rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
     }
-
-    .glow-box {
-      box-shadow: 0 8px 32px 0 rgba(19, 13, 33, 0.6), 0 0 20px 0 rgba(182, 154, 255, 0.12);
-    }
-    .glass-panel {
-      background: rgba(23, 18, 35, 0.65);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(182, 154, 255, 0.15);
-    }
-    .glass-btn {
-      background: rgba(35, 27, 54, 0.7);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(182, 154, 255, 0.25);
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .glass-btn:hover {
-      background: rgba(182, 154, 255, 0.2);
-      border-color: rgba(182, 154, 255, 0.5);
-      box-shadow: 0 0 15px rgba(182, 154, 255, 0.3);
-    }
-
-    .admin-table th {
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      font-size: 0.65rem;
-      color: #b69aff;
-    }
-    .admin-table td {
-      vertical-align: middle;
-    }
-
-    .edit-field:focus {
-      border-color: #b69aff;
-      outline: none;
-    }
-
-    .fade-in {
-      animation: fadeIn 0.2s ease-out;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .preview-card {
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .preview-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 0 25px rgba(182,154,255,0.15);
-    }
+    #sparkle-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    .wrapper { max-width: 1100px; width: 100%; margin: 0 auto; position: relative; z-index: 1; }
+    .header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.8rem 0 1.2rem; border-bottom: 1px solid rgba(210, 180, 255, 0.15); margin-bottom: 2rem; }
+    .logo { font-family: 'Playfair Display', serif; font-weight: 400; font-size: 1.9rem; letter-spacing: 2px; color: #f0e9ff; text-shadow: 0 0 12px rgba(200, 160, 255, 0.5); }
+    .logo span { font-style: italic; font-weight: 300; color: #d4bfff; }
+    .nav-actions { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; }
+    .nav-actions a { color: #cfc1e6; transition: all 0.3s ease; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; letter-spacing: 0.5px; font-size: 0.95rem; font-weight: 300; }
+    .nav-actions a:hover { color: #ffffff; text-shadow: 0 0 12px #c09aff; }
+    .admin-hero { text-align: center; margin-bottom: 2.5rem; }
+    .admin-hero h1 { font-family: 'Playfair Display', serif; font-weight: 400; font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.2; letter-spacing: -0.5px; color: #f5efff; text-shadow: 0 0 30px rgba(160, 120, 255, 0.6); margin-bottom: 0.5rem; }
+    .admin-hero h1 i { font-style: italic; font-weight: 300; background: linear-gradient(135deg, #e3d4ff, #b69aff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .admin-hero .subhead { font-size: 0.95rem; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; color: #b7a6d9; margin-top: 0.8rem; border-top: 1px solid rgba(190, 150, 255, 0.3); padding: 1rem 2rem 0; display: inline-block; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem; }
+    .stat-card { background: rgba(24, 18, 36, 0.7); border: 1px solid rgba(180, 140, 255, 0.18); border-radius: 18px; padding: 1.4rem; backdrop-filter: blur(6px); transition: border-color 0.3s ease; }
+    .stat-card:hover { border-color: rgba(210, 170, 255, 0.45); }
+    .stat-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; color: #b8a2dd; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.4rem; }
+    .stat-value { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 600; color: #f0e9ff; text-shadow: 0 0 15px rgba(200, 160, 255, 0.4); }
+    .admin-panel { background: rgba(22, 18, 30, 0.85); border: 1px solid rgba(170, 130, 255, 0.16); border-radius: 24px; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.8); }
+    .panel-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 400; color: #f0e9ff; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.6rem; }
+    .panel-title i { color: #b69aff; }
+    .form-group { margin-bottom: 1.4rem; }
+    .form-group label { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: #b8a2dd; margin-bottom: 0.5rem; }
+    .form-input { width: 100%; padding: 0.8rem 1rem; background: rgba(14, 11, 22, 0.9); border: 1px solid rgba(180, 140, 255, 0.25); border-radius: 12px; color: #ede7f6; font-family: 'Inter', sans-serif; font-size: 0.92rem; transition: border-color 0.3s ease; }
+    .form-input:focus { outline: none; border-color: rgba(210, 170, 255, 0.6); box-shadow: 0 0 15px rgba(180, 120, 255, 0.2); }
+    .form-hint { font-size: 0.75rem; color: #9e8dc0; margin-top: 0.4rem; font-style: italic; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+    .btn-primary { background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #fff; border: none; padding: 0.75rem 1.5rem; border-radius: 999px; font-size: 0.88rem; font-weight: 500; cursor: pointer; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 0.5rem; }
+    .btn-primary:hover { box-shadow: 0 0 25px rgba(160, 115, 255, 0.5); transform: translateY(-1px); }
+    .btn-secondary { background: transparent; color: #cbbbe8; border: 1px solid rgba(190, 150, 255, 0.3); padding: 0.75rem 1.3rem; border-radius: 999px; font-size: 0.88rem; cursor: pointer; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 0.5rem; }
+    .btn-secondary:hover { border-color: rgba(210, 170, 255, 0.6); color: #fff; }
+    .btn-danger { background: rgba(200, 50, 80, 0.2); color: #ff8fa8; border: 1px solid rgba(255, 100, 130, 0.35); padding: 0.75rem 1.3rem; border-radius: 999px; font-size: 0.88rem; cursor: pointer; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 0.5rem; }
+    .btn-danger:hover { background: rgba(200, 50, 80, 0.35); border-color: rgba(255, 100, 130, 0.6); }
+    .photo-admin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.2rem; }
+    .admin-photo-card { background: rgba(14, 11, 22, 0.9); border: 1px solid rgba(170, 130, 255, 0.2); border-radius: 16px; overflow: hidden; transition: border-color 0.3s ease; }
+    .admin-photo-card:hover { border-color: rgba(210, 170, 255, 0.5); }
+    .admin-photo-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: #1a1420; }
+    .admin-photo-info { padding: 0.8rem 1rem; font-size: 0.75rem; color: #b8a2dd; }
+    .admin-photo-actions { display: flex; gap: 0.5rem; padding: 0 1rem 1rem; }
+    .admin-photo-actions button { flex: 1; padding: 0.4rem; border-radius: 8px; font-size: 0.72rem; border: 1px solid rgba(190, 150, 255, 0.3); background: transparent; color: #cbbbe8; cursor: pointer; transition: all 0.25s ease; }
+    .admin-photo-actions button:hover { background: rgba(160, 115, 255, 0.2); color: #fff; }
+    .admin-photo-actions .delete-btn { border-color: rgba(255, 100, 130, 0.3); color: #ff8fa8; }
+    .admin-photo-actions .delete-btn:hover { background: rgba(200, 50, 80, 0.3); color: #fff; }
+    .status-badge { display: inline-block; padding: 0.25rem 0.6rem; border-radius: 999px; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.8px; background: rgba(160, 115, 255, 0.2); border: 1px solid rgba(195, 160, 255, 0.4); color: #e6d8ff; }
+    .toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(100px); background: rgba(24, 18, 36, 0.95); border: 1px solid rgba(180, 140, 255, 0.4); color: #ede7f6; padding: 1rem 1.8rem; border-radius: 999px; font-size: 0.9rem; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8); z-index: 100; opacity: 0; transition: all 0.4s cubic-bezier(0.2, 0.9, 0.3, 1); display: flex; align-items: center; gap: 0.6rem; }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .toast i { color: #b69aff; }
+    @media (max-width: 700px) { body { padding: 1rem 1.2rem 2rem; } .form-row { grid-template-columns: 1fr; } .admin-panel { padding: 1.5rem; } }
   </style>
 </head>
-<body class="min-h-screen relative overflow-x-hidden p-4 sm:p-6">
-
-  <div class="max-w-7xl mx-auto relative z-10">
-    <!-- HEADER -->
-    <header class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-purple-900/30 pb-5 mb-6 gap-4">
-      <div>
-        <h1 class="font-serif text-2xl sm:text-3xl tracking-wider text-white font-normal glow-title flex items-center gap-2">
-          <i class="fa-solid fa-pen-nib text-accentViolet text-xl"></i>
-          Admin <span class="italic font-light text-accentViolet">Editor</span>
-        </h1>
-        <p class="text-xs tracking-widest text-lavenderMuted uppercase mt-1">
-          Kimberly Angel · Live Photo Manager
-        </p>
-      </div>
-      <div class="flex flex-wrap gap-3 items-center">
-        <a href="index.html" target="_blank" 
-           class="glass-btn px-4 py-2 rounded-full text-xs flex items-center gap-2 text-lavenderLight hover:text-white">
-          <i class="fa-solid fa-arrow-up-right-from-square text-accentViolet"></i> Open Live Portfolio
-        </a>
-        <span class="text-xs text-lavenderMuted px-3 py-1 rounded-full bg-black/30 border border-purple-800/40">
-          <i class="fa-solid fa-database mr-1 text-accentViolet"></i> localStorage
-        </span>
+<body>
+  <canvas id="sparkle-canvas"></canvas>
+  <div class="wrapper">
+    <header class="header">
+      <div class="logo">Kimberly <span>Angel</span></div>
+      <div class="nav-actions">
+        <a href="https://kimberlyangel.github.io/home.html"><i class="fas fa-arrow-left"></i><span>back to site</span></a>
       </div>
     </header>
 
-    <!-- STATS & QUICK ACTIONS -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
-      <div class="glass-panel rounded-xl p-4 glow-box">
-        <p class="text-[10px] uppercase tracking-widest text-lavenderMuted">Total Photos</p>
-        <p id="statTotal" class="text-2xl font-serif text-white mt-1">0</p>
+    <section class="admin-hero">
+      <h1>admin <i>dashboard</i></h1>
+      <div class="subhead"><i class="fas fa-wand-magic-sparkles"></i> manage your magic <i class="fas fa-wand-magic-sparkles"></i></div>
+    </section>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label"><i class="fas fa-images"></i> total photos</div>
+        <div class="stat-value" id="stat-total">6</div>
       </div>
-      <div class="glass-panel rounded-xl p-4 glow-box">
-        <p class="text-[10px] uppercase tracking-widest text-lavenderMuted">Categories</p>
-        <p id="statCategories" class="text-2xl font-serif text-white mt-1">0</p>
+      <div class="stat-card">
+        <div class="stat-label"><i class="fab fa-facebook-f"></i> facebook</div>
+        <div class="stat-value" id="stat-facebook">6</div>
       </div>
-      <div class="glass-panel rounded-xl p-4 glow-box">
-        <p class="text-[10px] uppercase tracking-widest text-lavenderMuted">Total Likes</p>
-        <p id="statLikes" class="text-2xl font-serif text-white mt-1">0</p>
-      </div>
-      <div class="glass-panel rounded-xl p-4 glow-box flex flex-col justify-center items-start">
-        <button id="resetDefaultsBtn" class="text-xs text-red-300 hover:text-red-200 flex items-center gap-1.5 transition-colors">
-          <i class="fa-solid fa-rotate-left"></i> Reset to defaults
-        </button>
-        <p class="text-[10px] text-lavenderMuted mt-1">Restore original collection</p>
+      <div class="stat-card">
+        <div class="stat-label"><i class="fas fa-clock"></i> last sync</div>
+        <div class="stat-value" style="font-size: 1.1rem;" id="stat-last-sync">Never</div>
       </div>
     </div>
 
-    <!-- ADD NEW PHOTO CARD -->
-    <div class="glass-panel rounded-2xl p-6 mb-8 glow-box border border-purple-800/30">
-      <h2 class="font-serif text-xl text-white flex items-center gap-2 mb-4">
-        <i class="fa-solid fa-plus-circle text-accentViolet"></i> Add New Photo
-      </h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div class="space-y-3">
-          <div>
-            <label class="text-[11px] text-lavenderMuted block mb-1">Image URL <span class="text-red-400">*</span></label>
-            <input type="text" id="addImageUrl" placeholder="https://... or upload file below"
-                   class="w-full px-3 py-2 rounded-lg text-xs bg-black/50 border border-purple-800/50 text-white edit-field placeholder:text-purple-400/40">
-          </div>
-          <div>
-            <label class="text-[11px] text-lavenderMuted block mb-1">Or Upload Local File</label>
-            <input type="file" id="addFileInput" accept="image/*"
-                   class="w-full text-xs text-lavenderMuted file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-accentViolet/20 file:text-accentViolet hover:file:bg-accentViolet/30 cursor-pointer">
-            <p class="text-[10px] text-lavenderMuted mt-1"><i class="fa-regular fa-lightbulb"></i> Uploads convert to persistent Data URLs</p>
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="text-[11px] text-lavenderMuted block mb-1">Title <span class="text-red-400">*</span></label>
-              <input type="text" id="addTitle" placeholder="e.g. Whispering Shadows"
-                     class="w-full px-3 py-2 rounded-lg text-xs bg-black/50 border border-purple-800/50 text-white edit-field">
-            </div>
-            <div>
-              <label class="text-[11px] text-lavenderMuted block mb-1">Category</label>
-              <select id="addCategory" class="w-full px-3 py-2 rounded-lg text-xs bg-black/50 border border-purple-800/50 text-lavenderLight edit-field">
-                <option value="ethereal">Ethereal</option>
-                <option value="dusk">Dusk</option>
-                <option value="floral">Floral</option>
-                <option value="moody">Moody</option>
-                <option value="whispers">Whispers</option>
-              </select>
-            </div>
-          </div>
+    <div class="admin-panel">
+      <div class="panel-title"><i class="fas fa-cog"></i> feed settings</div>
+      <div class="form-group">
+        <label>Facebook Profile URL</label>
+        <input class="form-input" id="settings-profile-url" type="text" value="https://www.facebook.com/kimberlyangelx" placeholder="https://www.facebook.com/yourprofile">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>RSS Feed URL</label>
+          <input class="form-input" id="settings-rss-url" type="text" placeholder="https://rss.app/feeds/...">
+          <div class="form-hint">Optional. Used for auto-syncing new photos.</div>
         </div>
-        <div class="space-y-3">
-          <div>
-            <label class="text-[11px] text-lavenderMuted block mb-1">Caption</label>
-            <textarea id="addCaption" rows="2" placeholder="Poetic description..."
-                      class="w-full px-3 py-2 rounded-lg text-xs bg-black/50 border border-purple-800/50 text-white edit-field"></textarea>
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="text-[11px] text-lavenderMuted block mb-1">Likes</label>
-              <input type="number" id="addLikes" placeholder="350"
-                     class="w-full px-3 py-2 rounded-lg text-xs bg-black/50 border border-purple-800/50 text-white edit-field">
-            </div>
-            <div>
-              <label class="text-[11px] text-lavenderMuted block mb-1">Comments</label>
-              <input type="number" id="addComments" placeholder="14"
-                     class="w-full px-3 py-2 rounded-lg text-xs bg-black/50 border border-purple-800/50 text-white edit-field">
-            </div>
-          </div>
-          <div>
-            <label class="text-[11px] text-lavenderMuted block mb-1">Instagram URL (optional)</label>
-            <input type="text" id="addIgUrl" placeholder="https://www.instagram.com/kimberlyangelx"
-                   class="w-full px-3 py-2 rounded-lg text-xs bg-black/50 border border-purple-800/50 text-white edit-field">
-          </div>
-          <button id="addPhotoBtn" class="w-full py-2.5 rounded-lg text-xs font-semibold uppercase tracking-wider bg-accentViolet text-brandDark hover:bg-white transition-colors mt-1">
-            <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i> Save Photo to Portfolio
-          </button>
+        <div class="form-group">
+          <label>CORS Proxy</label>
+          <input class="form-input" id="settings-cors-proxy" type="text" placeholder="https://your-proxy.com/">
+          <div class="form-hint">Optional. Required for RSS fetching.</div>
         </div>
       </div>
-    </div>
-
-    <!-- LIVE PREVIEW + TABLE TOGGLE -->
-    <div class="flex items-center gap-4 mb-4">
-      <button id="viewTableBtn" class="glass-btn px-4 py-2 rounded-full text-xs font-medium flex items-center gap-2 text-white bg-accentViolet/20 border-accentViolet/40">
-        <i class="fa-solid fa-table-list"></i> Table View
-      </button>
-      <button id="viewPreviewBtn" class="glass-btn px-4 py-2 rounded-full text-xs font-medium flex items-center gap-2 text-lavenderMuted hover:text-white">
-        <i class="fa-solid fa-eye"></i> Live Preview
-      </button>
-      <span class="text-xs text-lavenderMuted ml-auto"><i class="fa-solid fa-rotate mr-1"></i> Changes sync instantly with index.html</span>
-    </div>
-
-    <!-- PHOTO LIST TABLE -->
-    <div id="tableView" class="glass-panel rounded-2xl overflow-hidden glow-box border border-purple-800/30 mb-10">
-      <div class="p-5 border-b border-purple-900/40 flex flex-wrap justify-between items-center gap-3">
-        <h2 class="font-serif text-xl text-white flex items-center gap-2">
-          <i class="fa-solid fa-images text-accentViolet"></i> Manage Photos
-        </h2>
-        <div class="flex items-center gap-2 text-xs">
-          <span class="text-lavenderMuted">Filter:</span>
-          <select id="filterCategorySelect" class="bg-black/50 border border-purple-800/50 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-accentViolet">
-            <option value="all">All Categories</option>
-            <option value="ethereal">Ethereal</option>
-            <option value="dusk">Dusk</option>
-            <option value="floral">Floral</option>
-            <option value="moody">Moody</option>
-            <option value="whispers">Whispers</option>
-          </select>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Poll Interval (ms)</label>
+          <input class="form-input" id="settings-poll-interval" type="number" value="300000" min="60000" step="60000">
+          <div class="form-hint">How often to check for new photos.</div>
+        </div>
+        <div class="form-group">
+          <label>Sync Status</label>
+          <div style="padding: 0.8rem 0; display: flex; align-items: center; gap: 0.8rem;">
+            <span class="status-badge" id="sync-status-badge">idle</span>
+            <button class="btn-secondary" id="sync-now-btn" type="button" style="padding: 0.5rem 1rem; font-size: 0.8rem;"><i class="fas fa-sync"></i> sync now</button>
+          </div>
         </div>
       </div>
-
-      <div class="overflow-x-auto">
-        <table class="w-full text-left admin-table text-sm">
-          <thead class="bg-black/30 text-[10px] tracking-wider border-b border-purple-900/40">
-            <tr>
-              <th class="p-3 pl-4">Photo</th>
-              <th class="p-3">Title / Category</th>
-              <th class="p-3">Likes</th>
-              <th class="p-3">Comments</th>
-              <th class="p-3">Date</th>
-              <th class="p-3 pr-4 text-right">Actions</th>
-            </tr>
-          </thead>
-          <tbody id="photoTableBody" class="divide-y divide-purple-900/20">
-            <!-- Rows injected dynamically -->
-          </tbody>
-        </table>
-      </div>
-
-      <div id="tableEmptyMessage" class="hidden p-10 text-center text-lavenderMuted text-sm">
-        <i class="fa-regular fa-folder-open text-2xl mb-2 block text-accentViolet/60"></i>
-        No photos in this category. Add one above!
+      <div class="btn-row">
+        <button class="btn-primary" id="save-settings-btn" type="button"><i class="fas fa-save"></i> save settings</button>
+        <button class="btn-secondary" id="reset-settings-btn" type="button"><i class="fas fa-undo"></i> reset to defaults</button>
       </div>
     </div>
 
-    <!-- LIVE PREVIEW (mimics index.html gallery) -->
-    <div id="previewView" class="hidden glass-panel rounded-2xl p-6 glow-box border border-purple-800/30 mb-10">
-      <h2 class="font-serif text-xl text-white flex items-center gap-2 mb-4">
-        <i class="fa-solid fa-eye text-accentViolet"></i> Live Preview
-        <span class="text-xs text-lavenderMuted font-sans font-normal ml-2">(mirrors index.html gallery)</span>
-      </h2>
-      <div id="previewGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-        <!-- Preview cards injected dynamically -->
+    <div class="admin-panel">
+      <div class="panel-title"><i class="fas fa-plus-circle"></i> add photo manually</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Image URL</label>
+          <input class="form-input" id="new-photo-url" type="text" placeholder="https://example.com/image.jpg">
+        </div>
+        <div class="form-group">
+          <label>Link URL (optional)</label>
+          <input class="form-input" id="new-photo-link" type="text" placeholder="https://www.facebook.com/...">
+        </div>
       </div>
-      <div id="previewEmpty" class="hidden text-center py-10 text-lavenderMuted text-sm">
-        <i class="fa-regular fa-image text-2xl mb-2 block text-accentViolet/60"></i>
-        No photos to preview.
+      <div class="form-row">
+        <div class="form-group">
+          <label>Tag</label>
+          <input class="form-input" id="new-photo-tag" type="text" value="facebook upload" placeholder="facebook upload">
+        </div>
+        <div class="form-group">
+          <label>Source</label>
+          <input class="form-input" id="new-photo-source" type="text" value="facebook" placeholder="facebook">
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" id="add-photo-btn" type="button"><i class="fas fa-plus"></i> add photo</button>
       </div>
     </div>
 
-    <!-- FOOTER NOTE -->
-    <div class="text-center text-xs text-lavenderMuted py-6 border-t border-purple-900/20">
-      <i class="fa-solid fa-shield-alt text-accentViolet mr-1"></i>
-      Data is stored in your browser's localStorage. Changes reflect immediately on the main portfolio.
+    <div class="admin-panel">
+      <div class="panel-title"><i class="fas fa-photo-video"></i> manage photos <span style="font-size: 0.8rem; color: #9e8dc0; font-family: Inter, sans-serif; font-weight: 300; margin-left: 0.5rem;" id="photo-count-label">(6 photos)</span></div>
+      <div class="photo-admin-grid" id="admin-photo-grid"></div>
+      <div class="btn-row" style="margin-top: 1.5rem;">
+        <button class="btn-danger" id="clear-all-btn" type="button"><i class="fas fa-trash"></i> clear all photos</button>
+        <button class="btn-secondary" id="export-btn" type="button"><i class="fas fa-download"></i> export JSON</button>
+        <button class="btn-secondary" id="import-btn" type="button"><i class="fas fa-upload"></i> import JSON</button>
+        <input type="file" id="import-file" accept=".json" style="display: none;">
+      </div>
+    </div>
+
+    <div class="footer" style="margin-top: 2.5rem; font-size: 0.85rem; font-weight: 300; color: #8e7fb0; display: flex; flex-wrap: wrap; justify-content: space-between; border-top: 1px solid rgba(180, 140, 255, 0.15); padding-top: 1.8rem; width: 100%;">
+      <div>© 2026 Kimberly Angel · admin panel</div>
+      <div><a href="https://kimberlyangel.github.io/home.html" style="color: #b9a4e6; text-decoration: none;"><i class="fas fa-arrow-left"></i> back to site</a></div>
     </div>
   </div>
 
-  <!-- EDIT MODAL -->
-  <div id="editModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-    <div class="max-w-lg w-full glass-panel rounded-2xl p-6 relative border border-purple-500/30 shadow-2xl max-h-[90vh] overflow-y-auto">
-      <button id="closeEditModal" class="absolute top-4 right-4 text-lavenderMuted hover:text-white w-8 h-8 flex items-center justify-center rounded-full glass-btn">
-        <i class="fa-solid fa-xmark text-sm"></i>
-      </button>
-      <h3 class="font-serif text-xl text-white mb-4 flex items-center gap-2">
-        <i class="fa-regular fa-pen-to-square text-accentViolet"></i> Edit Photo
-      </h3>
-      <input type="hidden" id="editId">
-      <div class="space-y-3">
-        <div>
-          <label class="text-[11px] text-lavenderMuted block mb-1">Image URL</label>
-          <input type="text" id="editImage" class="w-full px-3 py-2 rounded-lg text-xs bg-black/50 border border-purple-800/50 text-white edit-field">
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="text-[11px] text-lavenderMuted block mb-1">Title</label>
-            <input type="text" id="editTitle" class="w-full px-3 py-2 rounded-lg text-xs bg-black/50 border border-purple-800/50 text-white edit-field">
-          </div>
-          <div>
-            <label class="text-[11px] text-lavenderMuted block mb-1">Category</label>
-            <select id="editCategory" class="w-full px-3 py-2 rounded-lg text-xs bg-black/50 border border-purple-800/50 text-lavenderLight edit-field">
-              <option value="ethereal">Ethereal</option>
-              <option value="dusk">Dusk</option>
-              <option value="floral">Floral</option>
-              <option value="moody">Moody</option>
-              <option value="whispers">Whispers</option>
-            </select>
-          </div>
-        </div>
-        <div>
-          <label class="text-[11px] text-lavenderMuted block mb-1">Caption</label>
-          <textarea id="editCaption" rows="2" class="w-full px-3 py-2 rounded-lg text-xs bg-black/50 border border-purple-800/50 text-white edit-field"></textarea>
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="text-[11px] text-lavenderMuted block mb-1">Likes</label>
-            <input type="number" id="editLikes" class="w-full px-3 py-2 rounded-lg text-xs bg-black/50 border border-purple-800/50 text-white edit-field">
-          </div>
-          <div>
-            <label class="text-[11px] text-lavenderMuted block mb-1">Comments</label>
-            <input type="number" id="editComments" class="w-full px-3 py-2 rounded-lg text-xs bg-black/50 border border-purple-800/50 text-white edit-field">
-          </div>
-        </div>
-        <div>
-          <label class="text-[11px] text-lavenderMuted block mb-1">Instagram URL</label>
-          <input type="text" id="editIgUrl" class="w-full px-3 py-2 rounded-lg text-xs bg-black/50 border border-purple-800/50 text-white edit-field">
-        </div>
-        <div class="flex gap-3 pt-2">
-          <button id="saveEditBtn" class="flex-1 py-2.5 rounded-lg text-xs font-semibold uppercase tracking-wider bg-accentViolet text-brandDark hover:bg-white transition-colors">
-            <i class="fa-solid fa-check mr-1"></i> Save Changes
-          </button>
-          <button id="cancelEditBtn" class="flex-1 py-2.5 rounded-lg text-xs font-medium glass-btn text-lavenderLight hover:text-white">
-            Cancel
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
+  <div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toast-text">Saved</span></div>
 
   <script>
-    // ============================================================
-    // DEFAULT PHOTOS — aligned with the main portfolio (index.html)
-    // ============================================================
-    const DEFAULT_PHOTOS = [
-      {
-        id: '1',
-        title: 'whispering dusk',
-        category: 'dusk',
-        image: 'https://i.imgur.com/UWv68g3.jpeg',
-        caption: 'Quiet twilight hues catching soft light across ordinary landscapes.',
-        likes: 342,
-        comments: 28,
-        date: '2 days ago',
-        igUrl: 'https://www.instagram.com/kimberlyangelx'
-      },
-      {
-        id: '2',
-        title: 'feather & light',
-        category: 'ethereal',
-        image: 'https://i.imgur.com/YGYEXhe.jpeg',
-        caption: 'Soft sun rays breaking through delicate textures. Magic in simplicity.',
-        likes: 512,
-        comments: 45,
-        date: '4 days ago',
-        igUrl: 'https://www.instagram.com/kimberlyangelx'
-      },
-      {
-        id: '3',
-        title: 'the hidden key',
-        category: 'moody',
-        image: 'https://i.imgur.com/w1BMJt6.jpeg',
-        caption: 'Finding unexpected geometry and ethereal radiance in dark spaces.',
-        likes: 289,
-        comments: 19,
-        date: '1 week ago',
-        igUrl: 'https://www.instagram.com/kimberlyangelx'
-      },
-      {
-        id: '4',
-        title: 'quiet observer',
-        category: 'whispers',
-        image: 'https://i.imgur.com/TXmbG8q.jpeg',
-        caption: 'Mist rolling over serene violet mountains at early dawn.',
-        likes: 620,
-        comments: 54,
-        date: '1 week ago',
-        igUrl: 'https://www.instagram.com/kimberlyangelx'
-      },
-      {
-        id: '5',
-        title: 'stillness in time',
-        category: 'ethereal',
-        image: 'https://i.imgur.com/ZmPpxIW.jpeg',
-        caption: 'Frozen moments suspended between moonlight and memory.',
-        likes: 418,
-        comments: 31,
-        date: '2 weeks ago',
-        igUrl: 'https://www.instagram.com/kimberlyangelx'
-      },
-      {
-        id: '6',
-        title: 'everyday bloom',
-        category: 'floral',
-        image: 'https://i.imgur.com/UWv68g3.jpeg',
-        caption: 'Delicate coastal petals catching dark twilight warmth.',
-        likes: 730,
-        comments: 62,
-        date: '2 weeks ago',
-        igUrl: 'https://www.instagram.com/kimberlyangelx'
-      }
-    ];
+    (function() {
+      "use strict";
 
-    // ============================================================
-    // STORAGE
-    // ============================================================
-    const STORAGE_KEY = 'kimberly_angel_photos';
+      const STORAGE_KEY = "kimberlyangel_admin_data_v1";
+      const DEFAULT_SETTINGS = {
+        facebookProfileUrl: "https://www.facebook.com/kimberlyangelx",
+        rssFeedUrl: "",
+        corsProxy: "",
+        pollIntervalMs: 300000
+      };
+      const DEFAULT_PHOTOS = [
+        { id: "fb-photo-01", source: "facebook", tag: "facebook upload", imageUrl: "https://i.imgur.com/UWv68g3.jpeg", link: "https://www.facebook.com/kimberlyangelx", timestamp: 1732800001000 },
+        { id: "fb-photo-02", source: "facebook", tag: "facebook upload", imageUrl: "https://i.imgur.com/YGYEXhe.jpeg", link: "https://www.facebook.com/kimberlyangelx", timestamp: 1732800002000 },
+        { id: "fb-photo-03", source: "facebook", tag: "facebook upload", imageUrl: "https://i.imgur.com/w1BMJt6.jpeg", link: "https://www.facebook.com/kimberlyangelx", timestamp: 1732800003000 },
+        { id: "fb-photo-04", source: "facebook", tag: "facebook upload", imageUrl: "https://i.imgur.com/TXmbG8q.jpeg", link: "https://www.facebook.com/kimberlyangelx", timestamp: 1732800004000 },
+        { id: "fb-photo-05", source: "facebook", tag: "facebook upload", imageUrl: "https://i.imgur.com/ZmPpxIW.jpeg", link: "https://www.facebook.com/kimberlyangelx", timestamp: 1732800005000 },
+        { id: "fb-photo-06", source: "facebook", tag: "facebook upload", imageUrl: "https://i.imgur.com/UWv68g3.jpeg", link: "https://www.facebook.com/kimberlyangelx", timestamp: 1732800006000 }
+      ];
 
-    function loadPhotos() {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        try { return JSON.parse(saved); } catch(e) {}
-      }
-      return JSON.parse(JSON.stringify(DEFAULT_PHOTOS));
-    }
+      let state = {
+        settings: { ...DEFAULT_SETTINGS },
+        photos: [...DEFAULT_PHOTOS],
+        lastSync: null
+      };
 
-    function savePhotos(data) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    }
-
-    // ============================================================
-    // STATE
-    // ============================================================
-    let photos = loadPhotos();
-    let currentFilter = 'all';
-    let currentView = 'table';
-
-    // ============================================================
-    // DOM REFS
-    // ============================================================
-    const tableBody = document.getElementById('photoTableBody');
-    const emptyMsg = document.getElementById('tableEmptyMessage');
-    const statTotal = document.getElementById('statTotal');
-    const statCategories = document.getElementById('statCategories');
-    const statLikes = document.getElementById('statLikes');
-    const filterSelect = document.getElementById('filterCategorySelect');
-
-    const tableView = document.getElementById('tableView');
-    const previewView = document.getElementById('previewView');
-    const previewGrid = document.getElementById('previewGrid');
-    const previewEmpty = document.getElementById('previewEmpty');
-
-    const viewTableBtn = document.getElementById('viewTableBtn');
-    const viewPreviewBtn = document.getElementById('viewPreviewBtn');
-
-    const editModal = document.getElementById('editModal');
-    const editId = document.getElementById('editId');
-    const editImage = document.getElementById('editImage');
-    const editTitle = document.getElementById('editTitle');
-    const editCategory = document.getElementById('editCategory');
-    const editCaption = document.getElementById('editCaption');
-    const editLikes = document.getElementById('editLikes');
-    const editComments = document.getElementById('editComments');
-    const editIgUrl = document.getElementById('editIgUrl');
-
-    // ============================================================
-    // STATS
-    // ============================================================
-    function updateStats() {
-      statTotal.textContent = photos.length;
-      const cats = new Set(photos.map(p => p.category));
-      statCategories.textContent = cats.size;
-      const totalLikes = photos.reduce((sum, p) => sum + (Number(p.likes) || 0), 0);
-      statLikes.textContent = totalLikes;
-    }
-
-    // ============================================================
-    // RENDER TABLE
-    // ============================================================
-    function renderTable() {
-      let filtered = photos;
-      if (currentFilter !== 'all') {
-        filtered = photos.filter(p => p.category === currentFilter);
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const saved = JSON.parse(raw);
+            state.settings = { ...DEFAULT_SETTINGS, ...(saved.settings || {}) };
+            state.photos = Array.isArray(saved.photos) ? saved.photos : [...DEFAULT_PHOTOS];
+            state.lastSync = saved.lastSync || null;
+          }
+        } catch (e) { /* ignore corrupt storage */ }
       }
 
-      if (filtered.length === 0) {
-        tableBody.innerHTML = '';
-        emptyMsg.classList.remove('hidden');
-      } else {
-        emptyMsg.classList.add('hidden');
-        tableBody.innerHTML = filtered.map((photo) => {
-          return `
-            <tr class="hover:bg-purple-900/10 transition-colors fade-in" data-id="${photo.id}">
-              <td class="p-3 pl-4">
-                <img src="${photo.image}" alt="${photo.title}" 
-                     class="w-14 h-14 object-cover rounded-lg border border-purple-800/40 shadow-md"
-                     onerror="this.src='https://placehold.co/100x100/1d1727/b69aff?text=?'">
-              </td>
-              <td class="p-3">
-                <p class="font-medium text-white text-sm capitalize">${photo.title}</p>
-                <span class="inline-block mt-1 text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-purple-900/50 text-accentViolet border border-purple-700/30">${photo.category}</span>
-              </td>
-              <td class="p-3 text-white/80 text-sm">${photo.likes}</td>
-              <td class="p-3 text-white/80 text-sm">${photo.comments}</td>
-              <td class="p-3 text-lavenderMuted text-xs whitespace-nowrap">${photo.date || '—'}</td>
-              <td class="p-3 pr-4 text-right whitespace-nowrap">
-                <button class="edit-btn text-accentViolet hover:text-white transition-colors mx-1" data-id="${photo.id}" title="Edit">
-                  <i class="fa-solid fa-pen"></i>
-                </button>
-                <button class="delete-btn text-red-400 hover:text-red-300 transition-colors mx-1" data-id="${photo.id}" title="Delete">
-                  <i class="fa-solid fa-trash-can"></i>
-                </button>
-              </td>
-            </tr>
-          `;
-        }).join('');
-      }
-      updateStats();
-    }
-
-    // ============================================================
-    // RENDER PREVIEW
-    // ============================================================
-    function renderPreview() {
-      let filtered = photos;
-      if (currentFilter !== 'all') {
-        filtered = photos.filter(p => p.category === currentFilter);
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            settings: state.settings,
+            photos: state.photos,
+            lastSync: state.lastSync
+          }));
+        } catch (e) { showToast("Could not save (storage full?)", true); }
       }
 
-      if (filtered.length === 0) {
-        previewGrid.innerHTML = '';
-        previewEmpty.classList.remove('hidden');
-      } else {
-        previewEmpty.classList.add('hidden');
-        previewGrid.innerHTML = filtered.map(photo => `
-          <div class="glass-panel rounded-2xl overflow-hidden glow-box group flex flex-col justify-between transition-all duration-300 transform hover:-translate-y-1 preview-card cursor-default">
-            <div class="relative aspect-[4/5] bg-purple-950/40 overflow-hidden">
-              <img src="${photo.image}" alt="${photo.title}" 
-                   class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110 filter brightness-95 group-hover:brightness-105"
-                   onerror="this.src='https://placehold.co/600x750/1d1727/b69aff?text=Photo+Unavailable'">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                <span class="text-xs text-accentViolet font-medium uppercase tracking-wider mb-1">${photo.category}</span>
-                <p class="text-xs text-white/90 line-clamp-2">${photo.caption}</p>
+      let toastTimer = null;
+      function showToast(msg, isError) {
+        const toast = document.getElementById("toast");
+        const text = document.getElementById("toast-text");
+        const icon = toast.querySelector("i");
+        text.textContent = msg;
+        icon.className = isError ? "fas fa-exclamation-circle" : "fas fa-check-circle";
+        icon.style.color = isError ? "#ff8fa8" : "#b69aff";
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+      }
+
+      function escapeHtml(text) {
+        return String(text).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+      }
+
+      function formatTime(ts) {
+        if (!ts) return "Never";
+        const d = new Date(ts);
+        return d.toLocaleDateString() + " " + d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      }
+
+      function renderStats() {
+        const total = state.photos.length;
+        const fb = state.photos.filter(p => p.source === "facebook").length;
+        document.getElementById("stat-total").textContent = total;
+        document.getElementById("stat-facebook").textContent = fb;
+        document.getElementById("stat-last-sync").textContent = formatTime(state.lastSync);
+        document.getElementById("photo-count-label").textContent = `(${total} photos)`;
+      }
+
+      function renderPhotoGrid() {
+        const grid = document.getElementById("admin-photo-grid");
+        grid.innerHTML = "";
+        if (!state.photos.length) {
+          grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 2rem; color: #9e8dc0; font-style: italic;">No photos yet. Add one above or sync from RSS.</div>`;
+          return;
+        }
+        state.photos.forEach((photo, idx) => {
+          const card = document.createElement("div");
+          card.className = "admin-photo-card";
+          card.innerHTML = `
+            <img src="${escapeHtml(photo.imageUrl)}" alt="Photo ${idx + 1}" loading="lazy" onerror="this.style.opacity='0.3'">
+            <div class="admin-photo-info">
+              <div style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 0.3rem;">${escapeHtml(photo.imageUrl)}</div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: #8e7fb0;">
+                <span>${escapeHtml(photo.tag)}</span>
+                <span>${escapeHtml(photo.source)}</span>
               </div>
             </div>
-            <div class="p-4 flex flex-col justify-between flex-grow">
-              <h3 class="font-serif text-lg text-white font-normal group-hover:text-accentViolet transition-colors capitalize">
-                ${photo.title}
-              </h3>
-              <div class="flex items-center justify-between text-xs text-lavenderMuted mt-3 pt-3 border-t border-purple-900/30">
-                <span class="flex items-center gap-1">
-                  <i class="fa-solid fa-heart text-accentViolet"></i> ${photo.likes}
-                </span>
-                <span class="uppercase tracking-widest text-[10px] text-purple-300/60">${photo.date || '—'}</span>
-              </div>
-            </div>
-          </div>
-        `).join('');
+            <div class="admin-photo-actions">
+              <button class="edit-btn" data-id="${photo.id}" title="Edit URL"><i class="fas fa-edit"></i></button>
+              <button class="delete-btn" data-id="${photo.id}" title="Delete"><i class="fas fa-trash"></i></button>
+            </div>`;
+          grid.appendChild(card);
+        });
+
+        grid.querySelectorAll(".delete-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.id;
+            state.photos = state.photos.filter(p => p.id !== id);
+            saveState();
+            renderAll();
+            showToast("Photo deleted");
+          });
+        });
+
+        grid.querySelectorAll(".edit-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.id;
+            const photo = state.photos.find(p => p.id === id);
+            if (!photo) return;
+            const newUrl = prompt("Enter new image URL:", photo.imageUrl);
+            if (newUrl && newUrl.trim()) {
+              photo.imageUrl = newUrl.trim();
+              saveState();
+              renderAll();
+              showToast("Photo updated");
+            }
+          });
+        });
       }
-      updateStats();
-    }
 
-    // ============================================================
-    // REFRESH ALL
-    // ============================================================
-    function refresh() {
-      savePhotos(photos);
-      renderTable();
-      renderPreview();
-    }
+      function renderSettingsForm() {
+        document.getElementById("settings-profile-url").value = state.settings.facebookProfileUrl || "";
+        document.getElementById("settings-rss-url").value = state.settings.rssFeedUrl || "";
+        document.getElementById("settings-cors-proxy").value = state.settings.corsProxy || "";
+        document.getElementById("settings-poll-interval").value = state.settings.pollIntervalMs || 300000;
+      }
 
-    // ============================================================
-    // VIEW TOGGLE
-    // ============================================================
-    viewTableBtn.addEventListener('click', () => {
-      currentView = 'table';
-      tableView.classList.remove('hidden');
-      previewView.classList.add('hidden');
-      viewTableBtn.classList.add('bg-accentViolet/20', 'border-accentViolet/40', 'text-white');
-      viewTableBtn.classList.remove('text-lavenderMuted');
-      viewPreviewBtn.classList.remove('bg-accentViolet/20', 'border-accentViolet/40', 'text-white');
-      viewPreviewBtn.classList.add('text-lavenderMuted');
-    });
+      function renderSyncStatus(text) {
+        document.getElementById("sync-status-badge").textContent = text || "idle";
+      }
 
-    viewPreviewBtn.addEventListener('click', () => {
-      currentView = 'preview';
-      tableView.classList.add('hidden');
-      previewView.classList.remove('hidden');
-      viewPreviewBtn.classList.add('bg-accentViolet/20', 'border-accentViolet/40', 'text-white');
-      viewPreviewBtn.classList.remove('text-lavenderMuted');
-      viewTableBtn.classList.remove('bg-accentViolet/20', 'border-accentViolet/40', 'text-white');
-      viewTableBtn.classList.add('text-lavenderMuted');
-      renderPreview();
-    });
+      function renderAll() {
+        renderStats();
+        renderPhotoGrid();
+        renderSettingsForm();
+      }
 
-    // ============================================================
-    // FILTER CHANGE
-    // ============================================================
-    filterSelect.addEventListener('change', (e) => {
-      currentFilter = e.target.value;
-      renderTable();
-      renderPreview();
-    });
+      // --- Settings actions ---
+      document.getElementById("save-settings-btn").addEventListener("click", () => {
+        state.settings.facebookProfileUrl = document.getElementById("settings-profile-url").value.trim();
+        state.settings.rssFeedUrl = document.getElementById("settings-rss-url").value.trim();
+        state.settings.corsProxy = document.getElementById("settings-cors-proxy").value.trim();
+        const interval = parseInt(document.getElementById("settings-poll-interval").value, 10);
+        state.settings.pollIntervalMs = (isNaN(interval) || interval < 60000) ? 300000 : interval;
+        saveState();
+        showToast("Settings saved");
+      });
 
-    // ============================================================
-    // ADD PHOTO
-    // ============================================================
-    let uploadedDataUrl = '';
+      document.getElementById("reset-settings-btn").addEventListener("click", () => {
+        if (!confirm("Reset settings to defaults?")) return;
+        state.settings = { ...DEFAULT_SETTINGS };
+        saveState();
+        renderAll();
+        showToast("Settings reset to defaults");
+      });
 
-    document.getElementById('addFileInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (file) {
+      // --- Add photo ---
+      document.getElementById("add-photo-btn").addEventListener("click", () => {
+        const url = document.getElementById("new-photo-url").value.trim();
+        if (!url) { showToast("Image URL is required", true); return; }
+        const link = document.getElementById("new-photo-link").value.trim() || state.settings.facebookProfileUrl;
+        const tag = document.getElementById("new-photo-tag").value.trim() || "facebook upload";
+        const source = document.getElementById("new-photo-source").value.trim() || "facebook";
+        state.photos.unshift({
+          id: "manual-" + Date.now(),
+          source,
+          tag,
+          imageUrl: url,
+          link,
+          timestamp: Date.now()
+        });
+        saveState();
+        renderAll();
+        document.getElementById("new-photo-url").value = "";
+        document.getElementById("new-photo-link").value = "";
+        showToast("Photo added");
+      });
+
+      // --- Clear all ---
+      document.getElementById("clear-all-btn").addEventListener("click", () => {
+        if (!confirm("Delete ALL photos? This cannot be undone.")) return;
+        state.photos = [];
+        saveState();
+        renderAll();
+        showToast("All photos cleared");
+      });
+
+      // --- Export / Import ---
+      document.getElementById("export-btn").addEventListener("click", () => {
+        const data = JSON.stringify({ settings: state.settings, photos: state.photos, lastSync: state.lastSync }, null, 2);
+        const blob = new Blob([data], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "kimberlyangel-gallery-" + new Date().toISOString().slice(0, 10) + ".json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Exported JSON");
+      });
+
+      document.getElementById("import-btn").addEventListener("click", () => {
+        document.getElementById("import-file").click();
+      });
+
+      document.getElementById("import-file").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
         const reader = new FileReader();
         reader.onload = (ev) => {
-          uploadedDataUrl = ev.target.result;
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (parsed.settings) state.settings = { ...DEFAULT_SETTINGS, ...parsed.settings };
+            if (Array.isArray(parsed.photos)) state.photos = parsed.photos;
+            if (parsed.lastSync) state.lastSync = parsed.lastSync;
+            saveState();
+            renderAll();
+            showToast("Imported JSON successfully");
+          } catch (err) {
+            showToast("Invalid JSON file", true);
+          }
         };
-        reader.readAsDataURL(file);
-      } else {
-        uploadedDataUrl = '';
-      }
-    });
+        reader.readAsText(file);
+        e.target.value = "";
+      });
 
-    document.getElementById('addPhotoBtn').addEventListener('click', () => {
-      const urlInput = document.getElementById('addImageUrl').value.trim();
-      const finalUrl = uploadedDataUrl || urlInput;
-
-      const title = document.getElementById('addTitle').value.trim();
-      const category = document.getElementById('addCategory').value;
-      const caption = document.getElementById('addCaption').value.trim() || 'Captured with quiet light and modern magic.';
-      const likes = parseInt(document.getElementById('addLikes').value) || 350;
-      const comments = parseInt(document.getElementById('addComments').value) || 14;
-      const igUrl = document.getElementById('addIgUrl').value.trim() || 'https://www.instagram.com/kimberlyangelx';
-
-      if (!finalUrl) {
-        alert('Please provide an image URL or upload a file.');
-        return;
-      }
-      if (!title) {
-        alert('Please enter a title.');
-        return;
+      // --- Sync now (simulated + RSS) ---
+      function extractImageUrl(itemEl) {
+        for (const node of itemEl.getElementsByTagName("*")) {
+          const tag = node.nodeName.toLowerCase();
+          if ((tag === "media:content" || tag === "media:thumbnail" || tag === "enclosure") && node.getAttribute("url")) {
+            const url = node.getAttribute("url");
+            const mime = node.getAttribute("type") || "";
+            if (!mime || mime.startsWith("image/") || /\.(jpe?g|png|webp|gif)/i.test(url)) return url;
+          }
+        }
+        const html = itemEl.getElementsByTagName("content:encoded")[0]?.textContent || itemEl.querySelector("description")?.textContent || "";
+        if (html) {
+          const doc = new DOMParser().parseFromString(html, "text/html");
+          const img = doc.querySelector("img[src]");
+          if (img) return img.getAttribute("src");
+        }
+        return null;
       }
 
-      const newPhoto = {
-        id: Date.now().toString(),
-        title: title.toLowerCase(),
-        category: category,
-        image: finalUrl,
-        caption: caption,
-        likes: likes,
-        comments: comments,
-        date: 'Just now',
-        igUrl: igUrl
-      };
-
-      photos.unshift(newPhoto);
-      refresh();
-
-      document.getElementById('addImageUrl').value = '';
-      document.getElementById('addTitle').value = '';
-      document.getElementById('addCaption').value = '';
-      document.getElementById('addLikes').value = '';
-      document.getElementById('addComments').value = '';
-      document.getElementById('addIgUrl').value = '';
-      document.getElementById('addFileInput').value = '';
-      uploadedDataUrl = '';
-
-      if (currentFilter !== 'all' && currentFilter !== category) {
-        filterSelect.value = 'all';
-        currentFilter = 'all';
-        renderTable();
-        renderPreview();
-      }
-    });
-
-    // ============================================================
-    // DELETE PHOTO
-    // ============================================================
-    tableBody.addEventListener('click', (e) => {
-      const deleteBtn = e.target.closest('.delete-btn');
-      if (deleteBtn) {
-        const id = deleteBtn.dataset.id;
-        if (confirm('Delete this photo permanently?')) {
-          photos = photos.filter(p => p.id !== id);
-          refresh();
+      async function syncRss() {
+        if (!state.settings.rssFeedUrl) {
+          renderSyncStatus("no rss url");
+          showToast("No RSS URL configured", true);
+          return;
+        }
+        renderSyncStatus("syncing...");
+        try {
+          const target = state.settings.corsProxy
+            ? `${state.settings.corsProxy}${encodeURIComponent(state.settings.rssFeedUrl)}`
+            : state.settings.rssFeedUrl;
+          const res = await fetch(target);
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const xml = await res.text();
+          const doc = new DOMParser().parseFromString(xml, "application/xml");
+          if (doc.querySelector("parsererror")) throw new Error("parse error");
+          const map = new Map(state.photos.map(p => [p.id, p]));
+          let added = 0;
+          for (const item of doc.querySelectorAll("item, entry")) {
+            const imageUrl = extractImageUrl(item);
+            if (!imageUrl) continue;
+            const guid = item.querySelector("guid")?.textContent?.trim() || item.querySelector("id")?.textContent?.trim() || imageUrl;
+            const id = `rss:${guid}`;
+            if (!map.has(id)) {
+              map.set(id, {
+                id, source: "facebook", tag: "facebook upload", imageUrl,
+                link: item.querySelector("link")?.textContent?.trim() || state.settings.facebookProfileUrl,
+                timestamp: Date.now()
+              });
+              added++;
+            }
+          }
+          state.photos = Array.from(map.values()).sort((a, b) => b.timestamp - a.timestamp);
+          state.lastSync = Date.now();
+          saveState();
+          renderAll();
+          renderSyncStatus("idle");
+          showToast(`Sync complete · ${added} new photo${added !== 1 ? "s" : ""}`);
+        } catch (err) {
+          renderSyncStatus("error");
+          showToast("Sync failed: " + err.message, true);
         }
       }
-    });
 
-    // ============================================================
-    // EDIT PHOTO
-    // ============================================================
-    tableBody.addEventListener('click', (e) => {
-      const editBtn = e.target.closest('.edit-btn');
-      if (editBtn) {
-        const id = editBtn.dataset.id;
-        const photo = photos.find(p => p.id === id);
-        if (!photo) return;
+      document.getElementById("sync-now-btn").addEventListener("click", syncRss);
 
-        editId.value = photo.id;
-        editImage.value = photo.image;
-        editTitle.value = photo.title;
-        editCategory.value = photo.category;
-        editCaption.value = photo.caption;
-        editLikes.value = photo.likes;
-        editComments.value = photo.comments;
-        editIgUrl.value = photo.igUrl || 'https://www.instagram.com/kimberlyangelx';
+      // --- Sparkle canvas (matches main site aesthetic) ---
+      (function startSparkles() {
+        const canvas = document.getElementById("sparkle-canvas");
+        const ctx = canvas.getContext("2d");
+        let sprites = [];
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener("resize", resize); resize();
+        function makeSprite() {
+          return { x: Math.random() * canvas.width, y: Math.random() * canvas.height, radius: 3 + Math.random() * 4.5, age: 0, lifespan: 120 + Math.random() * 140 };
+        }
+        for (let i = 0; i < 24; i++) { const s = makeSprite(); s.age = Math.random() * s.lifespan; sprites.push(s); }
+        function drawStar(x, y, r, alpha) {
+          ctx.save(); ctx.translate(x, y);
+          ctx.fillStyle = `rgba(225, 200, 255, ${alpha})`;
+          ctx.shadowColor = "rgba(195, 155, 255, 0.85)"; ctx.shadowBlur = 10;
+          ctx.beginPath(); ctx.moveTo(0, -r);
+          ctx.quadraticCurveTo(0, 0, r, 0); ctx.quadraticCurveTo(0, 0, 0, r);
+          ctx.quadraticCurveTo(0, 0, -r, 0); ctx.quadraticCurveTo(0, 0, 0, -r);
+          ctx.fill(); ctx.restore();
+        }
+        function frame() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          for (let i = 0; i < sprites.length; i++) {
+            const s = sprites[i]; s.age++;
+            if (s.age >= s.lifespan) { sprites[i] = makeSprite(); continue; }
+            const t = s.age / s.lifespan;
+            const alpha = Math.sin(t * Math.PI) * 0.75;
+            drawStar(s.x, s.y, s.radius * (0.7 + 0.3 * Math.sin(t * Math.PI)), alpha);
+          }
+          requestAnimationFrame(frame);
+        }
+        frame();
+      })();
 
-        editModal.classList.remove('hidden');
-      }
-    });
-
-    document.getElementById('closeEditModal').addEventListener('click', () => {
-      editModal.classList.add('hidden');
-    });
-    document.getElementById('cancelEditBtn').addEventListener('click', () => {
-      editModal.classList.add('hidden');
-    });
-    editModal.addEventListener('click', (e) => {
-      if (e.target === editModal) editModal.classList.add('hidden');
-    });
-
-    document.getElementById('saveEditBtn').addEventListener('click', () => {
-      const id = editId.value;
-      const photoIndex = photos.findIndex(p => p.id === id);
-      if (photoIndex === -1) return;
-
-      const title = editTitle.value.trim();
-      if (!title) { alert('Title cannot be empty.'); return; }
-
-      photos[photoIndex] = {
-        ...photos[photoIndex],
-        image: editImage.value.trim(),
-        title: title.toLowerCase(),
-        category: editCategory.value,
-        caption: editCaption.value.trim() || 'Captured with quiet light and modern magic.',
-        likes: parseInt(editLikes.value) || 0,
-        comments: parseInt(editComments.value) || 0,
-        igUrl: editIgUrl.value.trim() || 'https://www.instagram.com/kimberlyangelx'
-      };
-
-      refresh();
-      editModal.classList.add('hidden');
-    });
-
-    // ============================================================
-    // RESET DEFAULTS
-    // ============================================================
-    document.getElementById('resetDefaultsBtn').addEventListener('click', () => {
-      if (confirm('Restore original 6 photos? All custom changes will be lost.')) {
-        photos = JSON.parse(JSON.stringify(DEFAULT_PHOTOS));
-        currentFilter = 'all';
-        filterSelect.value = 'all';
-        refresh();
-        viewTableBtn.click();
-      }
-    });
-
-    // ============================================================
-    // INIT
-    // ============================================================
-    renderTable();
-    renderPreview();
-    previewView.classList.add('hidden');
-    tableView.classList.remove('hidden');
-    viewTableBtn.classList.add('bg-accentViolet/20', 'border-accentViolet/40', 'text-white');
-    viewTableBtn.classList.remove('text-lavenderMuted');
-    viewPreviewBtn.classList.remove('bg-accentViolet/20', 'border-accentViolet/40', 'text-white');
-    viewPreviewBtn.classList.add('text-lavenderMuted');
-
-    // ============================================================
-    // CROSS-TAB SYNC
-    // ============================================================
-    window.addEventListener('storage', (e) => {
-      if (e.key === STORAGE_KEY) {
-        photos = loadPhotos();
-        renderTable();
-        renderPreview();
-        updateStats();
-      }
-    });
+      // --- Boot ---
+      loadState();
+      renderAll();
+    })();
   </script>
 </body>
 </html>
