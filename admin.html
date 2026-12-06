@@ -95,7 +95,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Preview card style – mimics main site */
     .preview-card {
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
@@ -357,14 +356,14 @@
 
   <script>
     // ============================================================
-    // DEFAULT PHOTOS (identical to index.html)
+    // DEFAULT PHOTOS — aligned with the main portfolio (index.html)
     // ============================================================
     const DEFAULT_PHOTOS = [
       {
         id: '1',
         title: 'whispering dusk',
         category: 'dusk',
-        image: 'https://scontent-atl3-1.xx.fbcdn.net/v/t51.82787-15/871794692_18634932955003861_2886524930430628289_n.webp?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s1440x1440&_nc_cat=110&ccb=1-7&_nc_sid=127cfc&_nc_ohc=OXlmhtbtu4UQ7kNvwFAQTl4&_nc_oc=AdpXEvY1Pq0Kx7rqsGPlXVeMVfuEux7MzhmZSooTSfwfDqCuxY9czG16M6gI7Aa5z3A&_nc_zt=23&_nc_ht=scontent-atl3-1.xx&_nc_gid=G8wueMKUpLSvZkSJj29LsQ&_nc_ss=7b2a8&oh=00_AQQz8z3G-ooO-N1GUWGJZA-somEuv7AkkOoMnhAMJUJXTg&oe=6AF241D1',
+        image: 'https://i.imgur.com/UWv68g3.jpeg',
         caption: 'Quiet twilight hues catching soft light across ordinary landscapes.',
         likes: 342,
         comments: 28,
@@ -375,7 +374,7 @@
         id: '2',
         title: 'feather & light',
         category: 'ethereal',
-        image: 'https://scontent-atl3-2.xx.fbcdn.net/v/t51.82787-15/880754963_18634933027003861_3807672277845913708_n.webp?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s1440x1440&_nc_cat=105&ccb=1-7&_nc_sid=127cfc&_nc_ohc=v8jRQ4WEaYcQ7kNvwGw6XR3&_nc_oc=AdpSLECF2RjYnbZEX-miFgLDTmFA51XXDGBK9L8K6WTiZWU1vIxIHaa1cInpBq3o5Fg&_nc_zt=23&_nc_ht=scontent-atl3-2.xx&_nc_gid=PIhVouex8XZ4hplBySsX8Q&_nc_ss=7b2a8&oh=00_AQTaRhWldAdqhQuDncflBKqg1fhwWDTTmkDoesLOOprStw&oe=6AF23B4E',
+        image: 'https://i.imgur.com/YGYEXhe.jpeg',
         caption: 'Soft sun rays breaking through delicate textures. Magic in simplicity.',
         likes: 512,
         comments: 45,
@@ -386,7 +385,7 @@
         id: '3',
         title: 'the hidden key',
         category: 'moody',
-        image: 'https://scontent-atl3-1.xx.fbcdn.net/v/t51.82787-15/880085167_18634932895003861_5680066264237574691_n.webp?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s1440x1440&_nc_cat=109&ccb=1-7&_nc_sid=127cfc&_nc_ohc=389_s6_unIYQ7kNvwGbMBnW&_nc_oc=AdoV47f5mYuN9vpenFb62xL77Y_KiFtrY4pjotWobjnYoOp8GnPe33BVnPv-TYbPsCk&_nc_zt=23&_nc_ht=scontent-atl3-1.xx&_nc_gid=Tlv47xaDcaYnPBtY6hG93w&_nc_ss=7b2a8&oh=00_AQTnNYkkk_dszRgHGiQFlG2ZxpJ1tBbWREQmDIOPRkEQVw&oe=6AF2216F',
+        image: 'https://i.imgur.com/w1BMJt6.jpeg',
         caption: 'Finding unexpected geometry and ethereal radiance in dark spaces.',
         likes: 289,
         comments: 19,
@@ -397,7 +396,7 @@
         id: '4',
         title: 'quiet observer',
         category: 'whispers',
-        image: 'https://scontent-atl3-2.xx.fbcdn.net/v/t51.82787-15/872059162_18634932850003861_6520896006810539785_n.webp?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s1440x1440&_nc_cat=101&ccb=1-7&_nc_sid=127cfc&_nc_ohc=CXv30okmCMEQ7kNvwEqa8Ws&_nc_oc=Adr8ccw_HG9vijlZmdlw43gpM5BesQwcbgzuMxHLaranHhiWiwTF1zNS0xF1_dPGBR4&_nc_zt=23&_nc_ht=scontent-atl3-2.xx&_nc_gid=KEkzUNsCAnyUF4cvKumi4w&_nc_ss=7b2a8&oh=00_AQQueY47LB7rXhyxSylrANCsu8VZ4iX8N5Yqx5FvXtEmeA&oe=6AF22544',
+        image: 'https://i.imgur.com/TXmbG8q.jpeg',
         caption: 'Mist rolling over serene violet mountains at early dawn.',
         likes: 620,
         comments: 54,
@@ -408,7 +407,7 @@
         id: '5',
         title: 'stillness in time',
         category: 'ethereal',
-        image: 'https://scontent-atl3-1.xx.fbcdn.net/v/t51.82787-15/827856291_18623799295003861_7939189335641872979_n.webp?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s1440x1440&_nc_cat=110&ccb=1-7&_nc_sid=127cfc&_nc_ohc=de1slIFu26IQ7kNvwEl88HR&_nc_oc=Adr9RFNwSH9cFGrMFltP7DlCuDcNxJpVMCa6gTAS0zQbAXT1HN3YJr0ddsI_n8RF3-4&_nc_zt=23&_nc_ht=scontent-atl3-1.xx&_nc_gid=QTfXsg6Bq4cdze6muZXoIw&_nc_ss=7b2a8&oh=00_AQStF0SJXUKY4yR4-AgiHEXJH6kpnRJ3-NfBisCE1pJTmQ&oe=6AF23C8E',
+        image: 'https://i.imgur.com/ZmPpxIW.jpeg',
         caption: 'Frozen moments suspended between moonlight and memory.',
         likes: 418,
         comments: 31,
@@ -419,33 +418,11 @@
         id: '6',
         title: 'everyday bloom',
         category: 'floral',
-        image: 'https://scontent-atl3-1.xx.fbcdn.net/v/t51.82787-15/828563333_18623799271003861_4422814327597551862_n.webp?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s1440x1440&_nc_cat=103&ccb=1-7&_nc_sid=127cfc&_nc_ohc=D-blbkp2OeAQ7kNvwHczjIE&_nc_oc=AdqXNB8sjyusFnTqcziwgnTDmo2QTpDs5I-BCmCLrqy1bl3T8tOHQzE_us5OQ2Omvqs&_nc_zt=23&_nc_ht=scontent-atl3-1.xx&_nc_gid=uyYvISwB9kGAf7dxlH946A&_nc_ss=7b2a8&oh=00_AQS6ED8wUT-MSEIiY0Q79DOcMuSiDPFFESflWzGuLyUKtQ&oe=6AF22D5A',
+        image: 'https://i.imgur.com/UWv68g3.jpeg',
         caption: 'Delicate coastal petals catching dark twilight warmth.',
         likes: 730,
         comments: 62,
         date: '2 weeks ago',
-        igUrl: 'https://www.instagram.com/kimberlyangelx'
-      },
-      {
-        id: '7',
-        title: 'cosmic thread',
-        category: 'dusk',
-        image: 'https://scontent-atl3-1.xx.fbcdn.net/v/t51.82787-15/825320712_18623799223003861_8773425951574281027_n.webp?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s1440x1440&_nc_cat=100&ccb=1-7&_nc_sid=127cfc&_nc_ohc=XPz_yl5PoSQQ7kNvwGOJqEN&_nc_oc=AdpJK-hyEf_VNLG_G2Ga0KpuQB9R3SajNbsuSg1AF7RiubqJU2jOVZUsg0O4NeudKLs&_nc_zt=23&_nc_ht=scontent-atl3-1.xx&_nc_gid=TyXYSEcM28n39pRzv9C9Mw&_nc_ss=7b2a8&oh=00_AQQ3kbTDcuwS8VFFYankapJdLiIGhToG6bLDQIlk6Nwvhw&oe=6AF22C5B',
-        caption: 'Starlit horizons weaving stories through night skies.',
-        likes: 845,
-        comments: 73,
-        date: '3 weeks ago',
-        igUrl: 'https://www.instagram.com/kimberlyangelx'
-      },
-      {
-        id: '8',
-        title: 'glass & glow',
-        category: 'moody',
-        image: 'https://scontent-atl3-2.xx.fbcdn.net/v/t51.82787-15/825324181_18623799346003861_276883967263966076_n.webp?stp=dst-jpg_tt6&cstp=mx1440x1440&ctp=s1440x1440&_nc_cat=104&ccb=1-7&_nc_sid=127cfc&_nc_ohc=rNJJ8ddcWeYQ7kNvwFR1lNO&_nc_oc=Adq7p19538X7dFF8TnvAVk4M3axElSVOI2qjGTCFRqDk-LvxIlnF-O7XVCeJrCQMcBI&_nc_zt=23&_nc_ht=scontent-atl3-2.xx&_nc_gid=uU1SDXFr4mHAlc7SAHoJbw&_nc_ss=7b2a8&oh=00_AQQo_90RPlFNXUB6YGgeQ1LttnT259wTIuCL8arg_nGyAw&oe=6AF21312',
-        caption: 'Atmospheric reflections captured with subtle purple tones.',
-        likes: 395,
-        comments: 26,
-        date: '1 month ago',
         igUrl: 'https://www.instagram.com/kimberlyangelx'
       }
     ];
@@ -472,7 +449,7 @@
     // ============================================================
     let photos = loadPhotos();
     let currentFilter = 'all';
-    let currentView = 'table'; // 'table' or 'preview'
+    let currentView = 'table';
 
     // ============================================================
     // DOM REFS
@@ -492,7 +469,6 @@
     const viewTableBtn = document.getElementById('viewTableBtn');
     const viewPreviewBtn = document.getElementById('viewPreviewBtn');
 
-    // Edit modal refs
     const editModal = document.getElementById('editModal');
     const editId = document.getElementById('editId');
     const editImage = document.getElementById('editImage');
@@ -559,7 +535,7 @@
     }
 
     // ============================================================
-    // RENDER PREVIEW (mimics index.html gallery)
+    // RENDER PREVIEW
     // ============================================================
     function renderPreview() {
       let filtered = photos;
@@ -695,7 +671,6 @@
       photos.unshift(newPhoto);
       refresh();
 
-      // Reset form
       document.getElementById('addImageUrl').value = '';
       document.getElementById('addTitle').value = '';
       document.getElementById('addCaption').value = '';
@@ -705,7 +680,6 @@
       document.getElementById('addFileInput').value = '';
       uploadedDataUrl = '';
 
-      // If filtered and new photo doesn't match, reset filter
       if (currentFilter !== 'all' && currentFilter !== category) {
         filterSelect.value = 'all';
         currentFilter = 'all';
@@ -751,7 +725,6 @@
       }
     });
 
-    // Close edit modal
     document.getElementById('closeEditModal').addEventListener('click', () => {
       editModal.classList.add('hidden');
     });
@@ -762,7 +735,6 @@
       if (e.target === editModal) editModal.classList.add('hidden');
     });
 
-    // Save edit
     document.getElementById('saveEditBtn').addEventListener('click', () => {
       const id = editId.value;
       const photoIndex = photos.findIndex(p => p.id === id);
@@ -790,12 +762,11 @@
     // RESET DEFAULTS
     // ============================================================
     document.getElementById('resetDefaultsBtn').addEventListener('click', () => {
-      if (confirm('Restore original 8 photos? All custom changes will be lost.')) {
+      if (confirm('Restore original 6 photos? All custom changes will be lost.')) {
         photos = JSON.parse(JSON.stringify(DEFAULT_PHOTOS));
         currentFilter = 'all';
         filterSelect.value = 'all';
         refresh();
-        // Reset view to table
         viewTableBtn.click();
       }
     });
@@ -805,7 +776,6 @@
     // ============================================================
     renderTable();
     renderPreview();
-    // Ensure preview is hidden on load
     previewView.classList.add('hidden');
     tableView.classList.remove('hidden');
     viewTableBtn.classList.add('bg-accentViolet/20', 'border-accentViolet/40', 'text-white');
@@ -814,7 +784,7 @@
     viewPreviewBtn.classList.add('text-lavenderMuted');
 
     // ============================================================
-    // BONUS: Cross-tab sync (if user opens index.html in another tab)
+    // CROSS-TAB SYNC
     // ============================================================
     window.addEventListener('storage', (e) => {
       if (e.key === STORAGE_KEY) {
