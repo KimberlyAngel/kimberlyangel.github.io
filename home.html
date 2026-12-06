@@ -25,8 +25,11 @@
       flex-direction: column;
       align-items: center;
       overflow-x: hidden;
+      cursor: none;
     }
+    a, button, .photo-card { cursor: none; }
     #sparkle-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    #cursor-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; }
     .wrapper { max-width: 1400px; width: 100%; margin: 0 auto; position: relative; z-index: 1; }
     .header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.8rem 0 1.2rem; border-bottom: 1px solid rgba(210, 180, 255, 0.15); margin-bottom: 2rem; }
     .logo { font-family: 'Playfair Display', serif; font-weight: 400; font-size: 1.9rem; letter-spacing: 2px; color: #f0e9ff; text-shadow: 0 0 12px rgba(200, 160, 255, 0.5); }
@@ -72,6 +75,7 @@
 </head>
 <body>
   <canvas id="sparkle-canvas"></canvas>
+  <canvas id="cursor-canvas"></canvas>
   <div class="wrapper">
     <header class="header">
       <div class="logo">Kimberly <span>Angel</span></div>
@@ -256,6 +260,42 @@
           const t = s.age / s.lifespan;
           const alpha = Math.sin(t * Math.PI) * 0.75;
           drawStar(s.x, s.y, s.radius * (0.7 + 0.3 * Math.sin(t * Math.PI)), alpha);
+        }
+        requestAnimationFrame(frame);
+      }
+      frame();
+    })();
+
+    // --- Rainbow cursor effect ---
+    (function startRainbowCursor() {
+      const ccanvas = document.getElementById("cursor-canvas");
+      const cctx = ccanvas.getContext("2d");
+      let cursorParticles = [], mouseX = 0, mouseY = 0, hue = 0;
+      function resize() { ccanvas.width = window.innerWidth; ccanvas.height = window.innerHeight; }
+      window.addEventListener("resize", resize); resize();
+      window.addEventListener("mousemove", (e) => {
+        mouseX = e.clientX; mouseY = e.clientY;
+        for (let i = 0; i < 3; i++) {
+          hue = (hue + 6) % 360;
+          cursorParticles.push({
+            x: mouseX + (Math.random() - 0.5) * 12, y: mouseY + (Math.random() - 0.5) * 12,
+            vx: (Math.random() - 0.5) * 1.8, vy: (Math.random() - 0.5) * 1.8 + 0.5,
+            radius: 2 + Math.random() * 3.5, hue: hue, alpha: 1, life: 0, maxLife: 30 + Math.random() * 25
+          });
+        }
+      });
+      function frame() {
+        cctx.clearRect(0, 0, ccanvas.width, ccanvas.height);
+        for (let i = cursorParticles.length - 1; i >= 0; i--) {
+          const p = cursorParticles[i]; p.life++; p.x += p.vx; p.y += p.vy;
+          p.vy += 0.05; p.vx *= 0.98; p.vy *= 0.98;
+          p.alpha = 1 - p.life / p.maxLife; p.radius *= 0.985;
+          if (p.life >= p.maxLife || p.alpha <= 0.02 || p.radius < 0.2) { cursorParticles.splice(i, 1); continue; }
+          cctx.save(); cctx.beginPath();
+          cctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          cctx.fillStyle = `hsla(${p.hue}, 100%, 65%, ${p.alpha * 0.9})`;
+          cctx.shadowColor = `hsla(${p.hue}, 100%, 70%, 0.8)`; cctx.shadowBlur = 12;
+          cctx.fill(); cctx.restore();
         }
         requestAnimationFrame(frame);
       }
