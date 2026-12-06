@@ -187,7 +187,7 @@
       the magic is in the waiting, too
       <i class="fa-solid fa-quote-right"></i>
     </div>
-    <a href="https://www.facebook.com/kimberlyangelx" class="enter-button" id="enterBtn">
+    <a href="https://kimberlyangel.github.io/home.html" class="enter-button" id="enterBtn">
       <i class="fa-solid fa-wand-magic-sparkles"></i>
       click here to enter the site
       <i class="fa-solid fa-arrow-right"></i>
@@ -196,7 +196,7 @@
 
   <script>
     (function() {
-      const REDIRECT_URL = 'https://www.facebook.com/kimberlyangelx';
+      const REDIRECT_URL = 'https://kimberlyangel.github.io/home.html';  // ← UPDATED: full URL
       const LOAD_DURATION = 2800;
       const progressFill = document.getElementById('progressFill');
       const statusText = document.getElementById('statusText');
@@ -318,6 +318,9 @@
 
       enterBtn.addEventListener('click', function(e) {
         statusText.textContent = 'entering the gallery...';
+        // Optional: redirect after a short delay for visual feedback
+        // e.preventDefault(); // Uncomment if you want to control redirect timing
+        // setTimeout(() => { window.location.href = REDIRECT_URL; }, 300);
       });
 
       (function startRainbowCursor() {
