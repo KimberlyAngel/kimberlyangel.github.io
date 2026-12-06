@@ -95,3 +95,25 @@ if (count === 0) {
 }
 
 app.listen(3000, () => console.log("API on http://localhost:3000"));
+
+
+const express = require("express");
+const cors = require("cors");
+const path = require("path");
+const photosRouter = require("./routes/photos");
+
+const app = express();
+app.use(cors());
+app.use(express.json({ limit: "15mb" })); // base64 uploads
+
+// API
+app.use("/api/photos", photosRouter);
+
+// Static frontend
+app.use(express.static(path.join(__dirname, "public")));
+
+// SPA fallback (admin + index)
+app.get("/", (req, res) => res.sendFile(path.join(__dirname, "public", "index.html")));
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`Server running at http://localhost:${PORT}`));
