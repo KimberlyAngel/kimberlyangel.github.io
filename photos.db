@@ -1,0 +1,21 @@
+sqlite3 photos.db <<'SQL'
+CREATE TABLE photos (
+  id        TEXT PRIMARY KEY,
+  title     TEXT NOT NULL,
+  category  TEXT NOT NULL,
+  image     TEXT NOT NULL,
+  caption   TEXT,
+  likes     INTEGER DEFAULT 0,
+  comments  INTEGER DEFAULT 0,
+  date      TEXT,
+  igUrl     TEXT
+);
+
+INSERT INTO photos (id, title, category, image, caption, likes, comments, date, igUrl) VALUES
+('1','whispering dusk','dusk','https://i.imgur.com/UWv68g3.jpeg','Quiet twilight hues catching soft light across ordinary landscapes.',342,28,'2 days ago','https://www.instagram.com/kimberlyangelx'),
+('2','feather & light','ethereal','https://i.imgur.com/YGYEXhe.jpeg','Soft sun rays breaking through delicate textures. Magic in simplicity.',512,45,'4 days ago','https://www.instagram.com/kimberlyangelx'),
+('3','the hidden key','moody','https://i.imgur.com/w1BMJt6.jpeg','Finding unexpected geometry and ethereal radiance in dark spaces.',289,19,'1 week ago','https://www.instagram.com/kimberlyangelx'),
+('4','quiet observer','whispers','https://i.imgur.com/TXmbG8q.jpeg','Mist rolling over serene violet mountains at early dawn.',620,54,'1 week ago','https://www.instagram.com/kimberlyangelx'),
+('5','stillness in time','ethereal','https://i.imgur.com/ZmPpxIW.jpeg','Frozen moments suspended between moonlight and memory.',418,31,'2 weeks ago','https://www.instagram.com/kimberlyangelx'),
+('6','everyday bloom','floral','https://i.imgur.com/UWv68g3.jpeg','Delicate coastal petals catching dark twilight warmth.',730,62,'2 weeks ago','https://www.instagram.com/kimberlyangelx');
+SQL
