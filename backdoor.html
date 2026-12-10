@@ -4,369 +4,206 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="author" content="B3XD00R">
-<title>B3XD00R | Admin Panel</title>
-
+<title>B3XD00R | Admin</title>
 <style>
 *{box-sizing:border-box}
-body{
-    margin:0;
-    background:#080b0a;
-    color:#00ff88;
-    font-family:monospace;
-    padding:20px;
-}
-.container{
-    max-width:1000px;
-    margin:30px auto;
-    padding:25px;
-    border:1px solid #00ff88;
-    background:#101513;
-}
+body{margin:0;background:#080b0a;color:#00ff88;font-family:monospace;padding:20px}
+.container{max-width:1000px;margin:30px auto;padding:25px;border:1px solid #00ff88;background:#101513}
 h1{letter-spacing:4px}
-h3{color:#00ff88}
 hr{border:0;border-top:1px solid #225c40;margin:25px 0}
-input,button{
-    background:#080b0a;
-    color:#00ff88;
-    border:1px solid #00ff88;
-    padding:12px;
-    margin:5px;
-}
+input,button{background:#080b0a;color:#00ff88;border:1px solid #00ff88;padding:12px;margin:5px}
 button{cursor:pointer}
 button:hover{background:#17442e}
-a{color:#00ff88}
+a{color:#00ff88;display:block;margin:12px 0}
 .hidden{display:none!important}
-.card{
-    border:1px solid #225c40;
-    padding:15px;
-    margin:12px 0;
-}
-.grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-    gap:12px;
-}
+.card{border:1px solid #225c40;padding:15px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 table{width:100%;border-collapse:collapse}
-td,th{
-    text-align:left;
-    padding:12px;
-    border-bottom:1px solid #225c40;
-    overflow-wrap:anywhere;
-}
-.login{
-    max-width:400px;
-    margin:100px auto;
-}
+td,th{text-align:left;padding:12px;border-bottom:1px solid #225c40;overflow-wrap:anywhere}
 .status{color:#b4ffc9}
-#preview{
-    white-space:pre-wrap;
-    overflow-wrap:anywhere;
-    max-height:400px;
-    overflow:auto;
-}
+.login{max-width:400px;margin:100px auto}
+#preview{white-space:pre-wrap;overflow-wrap:anywhere;max-height:400px;overflow:auto}
 </style>
 </head>
-
 <body>
 
 <!-- LOGIN -->
-
 <div class="container login" id="loginPanel">
 <h1>B3XD00R</h1>
-<p>ADMINISTRATOR AUTHENTICATION</p>
+<p>ADMINISTRATOR LOGIN</p>
 <hr>
-
-<form id="loginForm">
-<input id="username" placeholder="Username" required>
+<input id="username" placeholder="Username" autocomplete="username">
 <br>
-<input id="password" type="password" placeholder="Password" required>
+<input id="password" type="password" placeholder="Password" autocomplete="current-password">
 <br>
-<button type="submit">LOGIN</button>
-</form>
-
+<button id="loginButton">LOGIN</button>
 <p id="loginMessage" class="status"></p>
 </div>
 
-<!-- DASHBOARD -->
-
+<!-- SINGLE PAGE DASHBOARD -->
 <div class="container hidden" id="dashboard">
 
 <h1>B3XD00R</h1>
-<p>WEBSITE ADMINISTRATION PANEL</p>
-
-<button onclick="logout()">LOGOUT</button>
+<p>WEBSITE ADMINISTRATION DASHBOARD</p>
+<button id="logoutButton">LOGOUT</button>
 
 <hr>
-
-<h3>System Dashboard</h3>
+<h3>System Information</h3>
 
 <div class="grid">
-<div class="card">
-<h3>Session</h3>
-<p class="status">Active</p>
-</div>
-
-<div class="card">
-<h3>Platform</h3>
-<p id="platform">Loading...</p>
-</div>
-
-<div class="card">
-<h3>Browser</h3>
-<p id="browser">Loading...</p>
-</div>
-
-<div class="card">
-<h3>Screen</h3>
-<p id="screen">Loading...</p>
-</div>
+<div class="card"><h3>Platform</h3><p id="platform"></p></div>
+<div class="card"><h3>Browser</h3><p id="browser"></p></div>
+<div class="card"><h3>Screen</h3><p id="screen"></p></div>
+<div class="card"><h3>Language</h3><p id="language"></p></div>
 </div>
 
 <hr>
-
 <h3>Security Resources</h3>
-
-<div class="card">
 <a href="https://www.exploit-db.com" target="_blank" rel="noopener noreferrer">Exploit Database</a>
 <a href="https://github.com/FireFart/dirtycow" target="_blank" rel="noopener noreferrer">Dirty COW Research</a>
 <a href="https://root.bl33dz.me/" target="_blank" rel="noopener noreferrer">Security Research</a>
-</div>
 
 <hr>
-
 <h3>Local File Manager</h3>
-
-<p>Select files from your computer to manage in this browser.</p>
-
+<p>Select files from your computer to inspect and download them.</p>
 <input type="file" id="fileInput" multiple>
 
 <table>
 <thead>
-<tr>
-<th>Filename</th>
-<th>Size</th>
-<th>Type</th>
-<th>Actions</th>
-</tr>
+<tr><th>Filename</th><th>Size</th><th>Type</th><th>Action</th></tr>
 </thead>
 <tbody id="fileList"></tbody>
 </table>
 
 <hr>
-
 <h3>File Preview</h3>
 <pre id="preview" class="status">No file selected.</pre>
 
 <hr>
-
-<h3>Download Files</h3>
-<p>Selected files can be downloaded through your browser.</p>
-
-<button onclick="downloadAll()">DOWNLOAD ALL</button>
-
-<hr>
-
 <p>B3XD00R | Security Research Dashboard</p>
-
 </div>
 
 <script>
 "use strict";
 
-// Demonstration credentials.
-// These are public in client-side JavaScript.
-const ADMIN_USER = "root";
-const ADMIN_PASS = "root";
+const USER = "root";
+const PASS = "root";
 
-let selectedFiles = [];
+const $ = id => document.getElementById(id);
 
-const loginPanel = document.getElementById("loginPanel");
-const dashboard = document.getElementById("dashboard");
+let files = [];
 
-document.getElementById("loginForm")
-.addEventListener("submit", function(event){
+function login(){
+    const username = $("username").value;
+    const password = $("password").value;
 
-    event.preventDefault();
+    if(username === USER && password === PASS){
+        $("loginPanel").classList.add("hidden");
+        $("dashboard").classList.remove("hidden");
 
-    const username = document.getElementById("username").value;
-    const password = document.getElementById("password").value;
+        $("platform").textContent = navigator.platform || "Unknown";
+        $("browser").textContent = navigator.userAgent;
+        $("screen").textContent = screen.width + " x " + screen.height;
+        $("language").textContent = navigator.language;
 
-    if(username === ADMIN_USER && password === ADMIN_PASS){
-
-        loginPanel.classList.add("hidden");
-        dashboard.classList.remove("hidden");
-
-        initializeDashboard();
-
-        document.getElementById("loginMessage").textContent = "";
-
-    } else {
-
-        document.getElementById("loginMessage")
-        .textContent = "Invalid username or password.";
-
+        $("loginMessage").textContent = "";
+    }else{
+        $("loginMessage").textContent = "Invalid credentials.";
     }
-});
+}
 
 function logout(){
-
-    dashboard.classList.add("hidden");
-    loginPanel.classList.remove("hidden");
-
-    document.getElementById("loginForm").reset();
-
-    selectedFiles = [];
-
-    document.getElementById("fileList").replaceChildren();
-
-    document.getElementById("preview").textContent =
-        "No file selected.";
-
+    $("dashboard").classList.add("hidden");
+    $("loginPanel").classList.remove("hidden");
+    $("username").value = "";
+    $("password").value = "";
+    $("fileList").replaceChildren();
+    $("preview").textContent = "No file selected.";
+    files = [];
 }
 
-function initializeDashboard(){
+$("loginButton").addEventListener("click", login);
 
-    document.getElementById("platform").textContent =
-        navigator.platform || "Unknown";
+$("password").addEventListener("keydown", event => {
+    if(event.key === "Enter") login();
+});
 
-    document.getElementById("browser").textContent =
-        navigator.userAgent;
+$("username").addEventListener("keydown", event => {
+    if(event.key === "Enter") login();
+});
 
-    document.getElementById("screen").textContent =
-        screen.width + " x " + screen.height;
+$("logoutButton").addEventListener("click", logout);
 
-}
-
-// FILE SELECTION
-
-document.getElementById("fileInput")
-.addEventListener("change", function(){
-
-    selectedFiles = Array.from(this.files);
-
-    const list = document.getElementById("fileList");
-
+$("fileInput").addEventListener("change", function(){
+    files = Array.from(this.files);
+    const list = $("fileList");
     list.replaceChildren();
 
-    selectedFiles.forEach((file, index) => {
-
+    files.forEach(file => {
         const row = document.createElement("tr");
 
         const name = document.createElement("td");
         name.textContent = file.name;
 
         const size = document.createElement("td");
-        size.textContent =
-            (file.size / 1024).toFixed(2) + " KB";
+        size.textContent = (file.size / 1024).toFixed(2) + " KB";
 
         const type = document.createElement("td");
         type.textContent = file.type || "Unknown";
 
         const action = document.createElement("td");
 
-        const previewButton = document.createElement("button");
-        previewButton.textContent = "Preview";
+        const preview = document.createElement("button");
+        preview.textContent = "Preview";
+        preview.addEventListener("click", () => previewFile(file));
 
-        previewButton.addEventListener("click", () => {
-            previewFile(file);
-        });
+        const download = document.createElement("button");
+        download.textContent = "Download";
+        download.addEventListener("click", () => downloadFile(file));
 
-        const downloadButton = document.createElement("button");
-        downloadButton.textContent = "Download";
-
-        downloadButton.addEventListener("click", () => {
-            downloadFile(file);
-        });
-
-        action.append(previewButton, downloadButton);
-
+        action.append(preview, download);
         row.append(name, size, type, action);
-
         list.appendChild(row);
-
     });
-
 });
 
-// FILE PREVIEW
-
 function previewFile(file){
-
-    const output = document.getElementById("preview");
-
-    if(file.size > 1024 * 1024){
-
-        output.textContent = "Preview limited to 1 MB.";
-
+    if(file.size > 1048576){
+        $("preview").textContent = "Maximum preview size is 1 MB.";
         return;
     }
 
     if(!file.type.startsWith("text/") &&
        !/\.(txt|json|csv|md|log|html|css|js)$/i.test(file.name)){
-
-        output.textContent =
-            "Preview unavailable for this file type.";
-
+        $("preview").textContent = "Preview unavailable for this file.";
         return;
     }
 
     const reader = new FileReader();
 
-    reader.onload = function(){
-
-        output.textContent = String(reader.result);
-
+    reader.onload = () => {
+        $("preview").textContent = String(reader.result);
     };
 
-    reader.onerror = function(){
-
-        output.textContent = "Unable to read file.";
-
+    reader.onerror = () => {
+        $("preview").textContent = "Unable to read file.";
     };
 
     reader.readAsText(file);
-
 }
 
-// DOWNLOAD
-
 function downloadFile(file){
-
     const url = URL.createObjectURL(file);
-
     const link = document.createElement("a");
 
     link.href = url;
     link.download = file.name;
-
     document.body.appendChild(link);
-
     link.click();
-
     link.remove();
 
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-
 }
-
-function downloadAll(){
-
-    if(selectedFiles.length === 0){
-
-        alert("Select files first.");
-
-        return;
-    }
-
-    selectedFiles.forEach((file, index) => {
-
-        setTimeout(() => downloadFile(file), index * 300);
-
-    });
-
-}
-
 </script>
 
 </body>
