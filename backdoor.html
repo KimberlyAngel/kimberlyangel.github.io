@@ -1,140 +1,373 @@
 
-<?php
-declare(strict_types=1);
-
-$message = '';
-
-$resources = [
-    'Exploit Database' => 'https://www.exploit-db.com',
-    'Dirty COW Research' => 'https://github.com/FireFart/dirtycow',
-    'Security Research' => 'https://root.bl33dz.me/'
-];
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST'
-    && isset($_FILES['file'])
-    && $_FILES['file']['error'] === UPLOAD_ERR_OK) {
-
-    $allowed = ['txt', 'pdf', 'png', 'jpg', 'jpeg', 'zip'];
-    $filename = basename($_FILES['file']['name']);
-    $extension = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
-
-    if (!in_array($extension, $allowed, true)) {
-        $message = 'File type not permitted.';
-    } else {
-        $directory = __DIR__ . '/uploads';
-
-        if (!is_dir($directory)) {
-            mkdir($directory, 0750, true);
-        }
-
-        $destination = $directory . '/' .
-            bin2hex(random_bytes(16)) . '.' . $extension;
-
-        if (move_uploaded_file($_FILES['file']['tmp_name'], $destination)) {
-            $message = 'Upload successful.';
-        } else {
-            $message = 'Upload failed.';
-        }
-    }
-}
-?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="B3XD00R">
-<title>~ B3xd00r D0wnl0ad3R ~</title>
+<title>B3XD00R | Admin Panel</title>
 
 <style>
-body {
-    background: #080b0a;
-    color: #00ff88;
-    font-family: monospace;
-    padding: 30px;
+*{box-sizing:border-box}
+body{
+    margin:0;
+    background:#080b0a;
+    color:#00ff88;
+    font-family:monospace;
+    padding:20px;
 }
-.container {
-    max-width: 850px;
-    margin: auto;
-    padding: 25px;
-    border: 1px solid #00ff88;
-    background: #101513;
+.container{
+    max-width:1000px;
+    margin:30px auto;
+    padding:25px;
+    border:1px solid #00ff88;
+    background:#101513;
 }
-h1, h3 {
-    color: #00ff88;
+h1{letter-spacing:4px}
+h3{color:#00ff88}
+hr{border:0;border-top:1px solid #225c40;margin:25px 0}
+input,button{
+    background:#080b0a;
+    color:#00ff88;
+    border:1px solid #00ff88;
+    padding:12px;
+    margin:5px;
 }
-a {
-    display: block;
-    color: #00ff88;
-    margin: 14px 0;
+button{cursor:pointer}
+button:hover{background:#17442e}
+a{color:#00ff88}
+.hidden{display:none!important}
+.card{
+    border:1px solid #225c40;
+    padding:15px;
+    margin:12px 0;
 }
-hr {
-    border: 0;
-    border-top: 1px solid #225c40;
-    margin: 25px 0;
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:12px;
 }
-pre {
-    white-space: pre-wrap;
-    color: #b4ffc9;
+table{width:100%;border-collapse:collapse}
+td,th{
+    text-align:left;
+    padding:12px;
+    border-bottom:1px solid #225c40;
+    overflow-wrap:anywhere;
 }
-input, button {
-    background: #080b0a;
-    color: #00ff88;
-    border: 1px solid #00ff88;
-    padding: 10px;
+.login{
+    max-width:400px;
+    margin:100px auto;
 }
-button {
-    cursor: pointer;
-}
-.status {
-    color: #b4ffc9;
+.status{color:#b4ffc9}
+#preview{
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+    max-height:400px;
+    overflow:auto;
 }
 </style>
 </head>
 
 <body>
-<div class="container">
 
-<h1>~ B3XD00R D0wnl0ad3R ~</h1>
-<p>Website Administration Interface</p>
+<!-- LOGIN -->
+
+<div class="container login" id="loginPanel">
+<h1>B3XD00R</h1>
+<p>ADMINISTRATOR AUTHENTICATION</p>
+<hr>
+
+<form id="loginForm">
+<input id="username" placeholder="Username" required>
+<br>
+<input id="password" type="password" placeholder="Password" required>
+<br>
+<button type="submit">LOGIN</button>
+</form>
+
+<p id="loginMessage" class="status"></p>
+</div>
+
+<!-- DASHBOARD -->
+
+<div class="container hidden" id="dashboard">
+
+<h1>B3XD00R</h1>
+<p>WEBSITE ADMINISTRATION PANEL</p>
+
+<button onclick="logout()">LOGOUT</button>
+
+<hr>
+
+<h3>System Dashboard</h3>
+
+<div class="grid">
+<div class="card">
+<h3>Session</h3>
+<p class="status">Active</p>
+</div>
+
+<div class="card">
+<h3>Platform</h3>
+<p id="platform">Loading...</p>
+</div>
+
+<div class="card">
+<h3>Browser</h3>
+<p id="browser">Loading...</p>
+</div>
+
+<div class="card">
+<h3>Screen</h3>
+<p id="screen">Loading...</p>
+</div>
+</div>
 
 <hr>
 
 <h3>Security Resources</h3>
 
-<?php foreach ($resources as $name => $url): ?>
-<a href="<?= htmlspecialchars($url) ?>"
-   target="_blank"
-   rel="noopener noreferrer">
-   <?= htmlspecialchars($name) ?>
-</a>
-<?php endforeach; ?>
+<div class="card">
+<a href="https://www.exploit-db.com" target="_blank" rel="noopener noreferrer">Exploit Database</a>
+<a href="https://github.com/FireFart/dirtycow" target="_blank" rel="noopener noreferrer">Dirty COW Research</a>
+<a href="https://root.bl33dz.me/" target="_blank" rel="noopener noreferrer">Security Research</a>
+</div>
 
 <hr>
 
-<h3>System Information</h3>
+<h3>Local File Manager</h3>
 
-<pre><?= htmlspecialchars(php_uname()) ?></pre>
-<p>PHP Version: <?= htmlspecialchars(PHP_VERSION) ?></p>
-<p>Server: <?= htmlspecialchars($_SERVER['SERVER_SOFTWARE'] ?? 'Unknown') ?></p>
+<p>Select files from your computer to manage in this browser.</p>
+
+<input type="file" id="fileInput" multiple>
+
+<table>
+<thead>
+<tr>
+<th>Filename</th>
+<th>Size</th>
+<th>Type</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="fileList"></tbody>
+</table>
 
 <hr>
 
-<h3>File Upload</h3>
+<h3>File Preview</h3>
+<pre id="preview" class="status">No file selected.</pre>
 
-<?php if ($message): ?>
-<p class="status"><?= htmlspecialchars($message) ?></p>
-<?php endif; ?>
+<hr>
 
-<form method="POST" enctype="multipart/form-data">
-    <input type="file" name="file" required>
-    <button type="submit">UPLOAD</button>
-</form>
+<h3>Download Files</h3>
+<p>Selected files can be downloaded through your browser.</p>
+
+<button onclick="downloadAll()">DOWNLOAD ALL</button>
 
 <hr>
 
 <p>B3XD00R | Security Research Dashboard</p>
 
 </div>
+
+<script>
+"use strict";
+
+// Demonstration credentials.
+// These are public in client-side JavaScript.
+const ADMIN_USER = "root";
+const ADMIN_PASS = "root";
+
+let selectedFiles = [];
+
+const loginPanel = document.getElementById("loginPanel");
+const dashboard = document.getElementById("dashboard");
+
+document.getElementById("loginForm")
+.addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    if(username === ADMIN_USER && password === ADMIN_PASS){
+
+        loginPanel.classList.add("hidden");
+        dashboard.classList.remove("hidden");
+
+        initializeDashboard();
+
+        document.getElementById("loginMessage").textContent = "";
+
+    } else {
+
+        document.getElementById("loginMessage")
+        .textContent = "Invalid username or password.";
+
+    }
+});
+
+function logout(){
+
+    dashboard.classList.add("hidden");
+    loginPanel.classList.remove("hidden");
+
+    document.getElementById("loginForm").reset();
+
+    selectedFiles = [];
+
+    document.getElementById("fileList").replaceChildren();
+
+    document.getElementById("preview").textContent =
+        "No file selected.";
+
+}
+
+function initializeDashboard(){
+
+    document.getElementById("platform").textContent =
+        navigator.platform || "Unknown";
+
+    document.getElementById("browser").textContent =
+        navigator.userAgent;
+
+    document.getElementById("screen").textContent =
+        screen.width + " x " + screen.height;
+
+}
+
+// FILE SELECTION
+
+document.getElementById("fileInput")
+.addEventListener("change", function(){
+
+    selectedFiles = Array.from(this.files);
+
+    const list = document.getElementById("fileList");
+
+    list.replaceChildren();
+
+    selectedFiles.forEach((file, index) => {
+
+        const row = document.createElement("tr");
+
+        const name = document.createElement("td");
+        name.textContent = file.name;
+
+        const size = document.createElement("td");
+        size.textContent =
+            (file.size / 1024).toFixed(2) + " KB";
+
+        const type = document.createElement("td");
+        type.textContent = file.type || "Unknown";
+
+        const action = document.createElement("td");
+
+        const previewButton = document.createElement("button");
+        previewButton.textContent = "Preview";
+
+        previewButton.addEventListener("click", () => {
+            previewFile(file);
+        });
+
+        const downloadButton = document.createElement("button");
+        downloadButton.textContent = "Download";
+
+        downloadButton.addEventListener("click", () => {
+            downloadFile(file);
+        });
+
+        action.append(previewButton, downloadButton);
+
+        row.append(name, size, type, action);
+
+        list.appendChild(row);
+
+    });
+
+});
+
+// FILE PREVIEW
+
+function previewFile(file){
+
+    const output = document.getElementById("preview");
+
+    if(file.size > 1024 * 1024){
+
+        output.textContent = "Preview limited to 1 MB.";
+
+        return;
+    }
+
+    if(!file.type.startsWith("text/") &&
+       !/\.(txt|json|csv|md|log|html|css|js)$/i.test(file.name)){
+
+        output.textContent =
+            "Preview unavailable for this file type.";
+
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(){
+
+        output.textContent = String(reader.result);
+
+    };
+
+    reader.onerror = function(){
+
+        output.textContent = "Unable to read file.";
+
+    };
+
+    reader.readAsText(file);
+
+}
+
+// DOWNLOAD
+
+function downloadFile(file){
+
+    const url = URL.createObjectURL(file);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = file.name;
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+}
+
+function downloadAll(){
+
+    if(selectedFiles.length === 0){
+
+        alert("Select files first.");
+
+        return;
+    }
+
+    selectedFiles.forEach((file, index) => {
+
+        setTimeout(() => downloadFile(file), index * 300);
+
+    });
+
+}
+
+</script>
+
 </body>
 </html>
