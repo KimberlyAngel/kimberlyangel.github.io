@@ -1,0 +1,140 @@
+
+<?php
+declare(strict_types=1);
+
+$message = '';
+
+$resources = [
+    'Exploit Database' => 'https://www.exploit-db.com',
+    'Dirty COW Research' => 'https://github.com/FireFart/dirtycow',
+    'Security Research' => 'https://root.bl33dz.me/'
+];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST'
+    && isset($_FILES['file'])
+    && $_FILES['file']['error'] === UPLOAD_ERR_OK) {
+
+    $allowed = ['txt', 'pdf', 'png', 'jpg', 'jpeg', 'zip'];
+    $filename = basename($_FILES['file']['name']);
+    $extension = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
+
+    if (!in_array($extension, $allowed, true)) {
+        $message = 'File type not permitted.';
+    } else {
+        $directory = __DIR__ . '/uploads';
+
+        if (!is_dir($directory)) {
+            mkdir($directory, 0750, true);
+        }
+
+        $destination = $directory . '/' .
+            bin2hex(random_bytes(16)) . '.' . $extension;
+
+        if (move_uploaded_file($_FILES['file']['tmp_name'], $destination)) {
+            $message = 'Upload successful.';
+        } else {
+            $message = 'Upload failed.';
+        }
+    }
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="B3XD00R">
+<title>~ B3xd00r D0wnl0ad3R ~</title>
+
+<style>
+body {
+    background: #080b0a;
+    color: #00ff88;
+    font-family: monospace;
+    padding: 30px;
+}
+.container {
+    max-width: 850px;
+    margin: auto;
+    padding: 25px;
+    border: 1px solid #00ff88;
+    background: #101513;
+}
+h1, h3 {
+    color: #00ff88;
+}
+a {
+    display: block;
+    color: #00ff88;
+    margin: 14px 0;
+}
+hr {
+    border: 0;
+    border-top: 1px solid #225c40;
+    margin: 25px 0;
+}
+pre {
+    white-space: pre-wrap;
+    color: #b4ffc9;
+}
+input, button {
+    background: #080b0a;
+    color: #00ff88;
+    border: 1px solid #00ff88;
+    padding: 10px;
+}
+button {
+    cursor: pointer;
+}
+.status {
+    color: #b4ffc9;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>~ B3XD00R D0wnl0ad3R ~</h1>
+<p>Website Administration Interface</p>
+
+<hr>
+
+<h3>Security Resources</h3>
+
+<?php foreach ($resources as $name => $url): ?>
+<a href="<?= htmlspecialchars($url) ?>"
+   target="_blank"
+   rel="noopener noreferrer">
+   <?= htmlspecialchars($name) ?>
+</a>
+<?php endforeach; ?>
+
+<hr>
+
+<h3>System Information</h3>
+
+<pre><?= htmlspecialchars(php_uname()) ?></pre>
+<p>PHP Version: <?= htmlspecialchars(PHP_VERSION) ?></p>
+<p>Server: <?= htmlspecialchars($_SERVER['SERVER_SOFTWARE'] ?? 'Unknown') ?></p>
+
+<hr>
+
+<h3>File Upload</h3>
+
+<?php if ($message): ?>
+<p class="status"><?= htmlspecialchars($message) ?></p>
+<?php endif; ?>
+
+<form method="POST" enctype="multipart/form-data">
+    <input type="file" name="file" required>
+    <button type="submit">UPLOAD</button>
+</form>
+
+<hr>
+
+<p>B3XD00R | Security Research Dashboard</p>
+
+</div>
+</body>
+</html>
