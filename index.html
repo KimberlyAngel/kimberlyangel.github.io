@@ -10,13 +10,12 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
+
     body {
       background-color: #0a0810;
       background-image:
         radial-gradient(circle at 15% 20%, rgba(140, 90, 240, 0.12) 0%, transparent 40%),
-        radial-gradient(circle at 85% 65%, rgba(200, 150, 255, 0.1) 0%, transparent 45%),
-        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.005) 0px, rgba(255, 255, 255, 0.005) 2px, transparent 2px, transparent 10px);
-      background-attachment: fixed;
+        radial-gradient(circle at 85% 65%, rgba(200, 150, 255, 0.1) 0%, transparent 45%);
       font-family: 'Inter', sans-serif;
       color: #ede7f6;
       min-height: 100vh;
@@ -24,82 +23,106 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      position: relative;
       cursor: none;
     }
-    a, button, .enter-button { cursor: none; }
-    #loadingCanvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
-    #cursor-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; }
-    #bg-music-iframe { position: fixed; width: 0; height: 0; border: 0; opacity: 0; pointer-events: none; left: -9999px; top: -9999px; }
+
+    a, .enter-button { cursor: none; }
+
+    #loadingCanvas {
+      position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none; z-index: 0;
+    }
+
+    #cursor-canvas {
+      position: fixed; inset: 0;
+      width: 100%; height: 100%;
+      pointer-events: none; z-index: 9999;
+    }
+
+    #bg-music-iframe {
+      position: fixed; width: 0; height: 0; border: 0;
+      opacity: 0; pointer-events: none; left: -9999px; top: -9999px;
+    }
+
     .loading-card {
-      position: relative; z-index: 10; max-width: 680px; width: 90%;
+      position: relative; z-index: 10;
+      max-width: 680px; width: 90%;
       padding: 3rem 2rem 2.5rem;
-      background: rgba(23, 18, 35, 0.7);
-      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      border-radius: 3rem; border: 1px solid rgba(182, 154, 255, 0.25);
+      background: rgba(23, 18, 35, 0.85);
+      border-radius: 3rem;
+      border: 1px solid rgba(182, 154, 255, 0.25);
       box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.85), 0 0 50px rgba(182, 154, 255, 0.15);
       text-align: center;
-      animation: floatIn 1.2s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
-      transform: translateY(20px); opacity: 0;
+      animation: floatIn 0.8s ease-out forwards;
+      opacity: 0;
     }
-    @keyframes floatIn { to { opacity: 1; transform: translateY(0); } }
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
     .brand-title {
       font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 400;
       letter-spacing: 0.02em; color: white;
-      text-shadow: 0 0 30px rgba(182, 154, 255, 0.6), 0 0 60px rgba(182, 154, 255, 0.2);
       line-height: 1.2; margin-bottom: 0.25rem;
     }
-    .brand-title .italic-accent { font-style: italic; font-weight: 300; color: #b69aff; text-shadow: 0 0 25px rgba(182, 154, 255, 0.7); }
+    .brand-title .italic-accent {
+      font-style: italic; font-weight: 300; color: #b69aff;
+    }
+
     .subtitle {
       font-size: 0.8rem; letter-spacing: 0.3em; text-transform: uppercase;
-      color: #9e8fb9; margin-bottom: 2rem; display: flex; align-items: center;
-      justify-content: center; gap: 8px;
+      color: #9e8fb9; margin-bottom: 2rem;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
     }
     .subtitle i { color: #b69aff; font-size: 0.7rem; }
-    .spinner-wrapper { position: relative; width: 120px; height: 120px; margin: 0 auto 1.5rem; }
-    .spinner-ring {
-      position: absolute; inset: 0; border-radius: 50%;
-      border: 2px solid rgba(182, 154, 255, 0.15);
-      border-top-color: #b69aff; border-right-color: #b69aff;
-      animation: spin 2.4s cubic-bezier(0.6, 0.1, 0.4, 0.9) infinite;
-      box-shadow: 0 0 25px rgba(182, 154, 255, 0.3);
+
+    /* ——— Circular progress ring ——— */
+    .spinner-wrapper {
+      position: relative;
+      width: 120px; height: 120px;
+      margin: 0 auto 1.5rem;
     }
-    .spinner-ring:nth-child(2) {
-      inset: 12px; border-width: 1.5px; border-top-color: #d4bfff;
-      border-right-color: transparent; border-bottom-color: #d4bfff;
-      animation: spinReverse 1.8s linear infinite; opacity: 0.8;
+    .progress-svg {
+      width: 100%; height: 100%;
+      transform: rotate(-90deg); /* start at top */
     }
-    .spinner-ring:nth-child(3) {
-      inset: 24px; border-width: 1px; border-top-color: transparent;
-      border-left-color: #ede7f6; border-bottom-color: transparent;
-      animation: spin 3.2s linear infinite; opacity: 0.5;
+    .progress-track-circle {
+      fill: none;
+      stroke: rgba(182, 154, 255, 0.12);
+      stroke-width: 4;
     }
-    .spinner-core {
-      position: absolute; inset: 38px; border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #fff6, #b69aff33);
-      box-shadow: 0 0 30px #b69aff88;
-      animation: pulseGlow 2s ease-in-out infinite;
+    .progress-fill-circle {
+      fill: none;
+      stroke: url(#progressGradient);
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-dasharray: 339.292; /* 2 * PI * 54 */
+      stroke-dashoffset: 339.292; /* start empty */
+      transition: stroke-dashoffset 0.35s cubic-bezier(0.2, 0.8, 0.4, 1);
     }
-    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-    @keyframes spinReverse { 0% { transform: rotate(0deg); } 100% { transform: rotate(-360deg); } }
-    @keyframes pulseGlow { 0%, 100% { opacity: 0.6; transform: scale(0.95); } 50% { opacity: 1; transform: scale(1.1); } }
+    .progress-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: #d4bfff;
+      letter-spacing: 0.05em;
+    }
+
     .loading-status {
-      font-size: 0.85rem; color: #cbb9e9; letter-spacing: 0.05em; margin-bottom: 1rem;
-      display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 300;
+      font-size: 0.85rem; color: #cbb9e9; letter-spacing: 0.05em;
+      margin-bottom: 1.8rem;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      font-weight: 300;
     }
-    .loading-status i { color: #b69aff; animation: softBlink 1.5s infinite alternate; }
-    @keyframes softBlink { from { opacity: 0.5; } to { opacity: 1; } }
-    .progress-track {
-      width: 100%; height: 4px; background: rgba(35, 27, 54, 0.8);
-      border-radius: 99px; overflow: hidden; margin: 0.5rem 0 1.8rem;
-      border: 1px solid rgba(182, 154, 255, 0.1); box-shadow: inset 0 0 10px #00000055;
-    }
-    .progress-fill {
-      height: 100%; width: 0%;
-      background: linear-gradient(90deg, #8c5af0, #b69aff, #d4bfff);
-      border-radius: 99px; box-shadow: 0 0 18px #b69affcc;
-      transition: width 0.3s cubic-bezier(0.2, 0.8, 0.4, 1);
-    }
+    .loading-status i { color: #b69aff; }
+
     .magic-quote {
       font-size: 0.9rem; font-style: italic; color: #9e8fb9; max-width: 380px;
       margin: 0 auto 2rem; line-height: 1.5; font-weight: 300;
@@ -108,85 +131,90 @@
       padding: 1rem 0; letter-spacing: 0.02em;
     }
     .magic-quote i { color: #b69aff; font-size: 0.8rem; margin: 0 4px; }
+
+    /* ——— Enter button (hidden until loading completes) ——— */
     .enter-button {
-      display: inline-flex; align-items: center; justify-content: center; gap: 14px;
+      display: none;
+      align-items: center; justify-content: center; gap: 14px;
       padding: 1.1rem 3rem; border-radius: 80px;
       background: linear-gradient(135deg, rgba(140, 90, 240, 0.3), rgba(182, 154, 255, 0.15));
-      backdrop-filter: blur(8px); border: 2px solid rgba(182, 154, 255, 0.5);
+      border: 2px solid rgba(182, 154, 255, 0.5);
       color: #ffffff; font-size: 1rem; font-weight: 600; letter-spacing: 0.2em;
       text-transform: uppercase; text-decoration: none;
-      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-      box-shadow: 0 0 40px rgba(182, 154, 255, 0.3), 0 10px 30px -10px #000000;
-      margin-top: 0.5rem; position: relative; overflow: hidden;
-      animation: buttonGlow 2.5s ease-in-out infinite alternate;
+      transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+      margin-top: 0.5rem;
     }
-    .enter-button::before {
-      content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
-      background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 60%);
-      opacity: 0; transition: opacity 0.6s; pointer-events: none;
+    .enter-button.visible {
+      display: inline-flex;
+      animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
     }
-    .enter-button:hover::before { opacity: 1; }
+    @keyframes popIn {
+      0%   { opacity: 0; transform: scale(0.6); }
+      60%  { opacity: 1; transform: scale(1.08); }
+      100% { opacity: 1; transform: scale(1); }
+    }
     .enter-button i { color: #d4bfff; font-size: 1.2rem; transition: transform 0.3s; }
     .enter-button:hover {
       background: linear-gradient(135deg, rgba(182, 154, 255, 0.45), rgba(212, 191, 255, 0.25));
       border-color: #d4bfff;
-      box-shadow: 0 0 70px rgba(182, 154, 255, 0.6), 0 10px 30px -8px #000000;
-      color: white; transform: scale(1.03);
+      transform: scale(1.03);
     }
-    .enter-button:hover i { transform: translateX(6px) scale(1.1); }
-    @keyframes buttonGlow {
-      0% { box-shadow: 0 0 40px rgba(182, 154, 255, 0.3), 0 10px 30px -10px #000000; }
-      100% { box-shadow: 0 0 70px rgba(182, 154, 255, 0.55), 0 10px 30px -10px #000000; }
-    }
-    .orb {
-      position: fixed; border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #b69aff66, transparent 70%);
-      filter: blur(40px); z-index: 1; pointer-events: none;
-      animation: orbFloat 18s infinite alternate ease-in-out;
-    }
-    .orb-1 { width: 350px; height: 350px; top: -80px; left: -80px; background: radial-gradient(circle at 30% 30%, #8c5af055, transparent 70%); animation-duration: 22s; }
-    .orb-2 { width: 500px; height: 500px; bottom: -150px; right: -100px; background: radial-gradient(circle at 60% 40%, #c896ff44, transparent 70%); animation-duration: 28s; animation-delay: -5s; }
-    @keyframes orbFloat { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(40px, -30px) scale(1.1); } }
+    .enter-button:hover i { transform: translateX(6px); }
+
     @media (max-width: 480px) {
       .loading-card { padding: 2rem 1.5rem 2rem; border-radius: 2rem; }
       .brand-title { font-size: 2.2rem; }
       .spinner-wrapper { width: 100px; height: 100px; }
-      .spinner-core { inset: 32px; }
+      .progress-center { font-size: 0.95rem; }
       .enter-button { font-size: 0.85rem; padding: 0.9rem 2rem; letter-spacing: 0.15em; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .loading-card { opacity: 1; }
     }
   </style>
 </head>
 <body>
+
   <iframe id="bg-music-iframe"
     src="https://www.youtube.com/embed/nm4e7O-PSSg?autoplay=1&loop=1&playlist=nm4e7O-PSSg&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&mute=0"
     allow="autoplay; encrypted-media" title="Background music"></iframe>
 
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
   <canvas id="loadingCanvas"></canvas>
   <canvas id="cursor-canvas"></canvas>
 
   <div class="loading-card">
     <div class="brand-title">Kimberly <span class="italic-accent">Angel</span></div>
     <div class="subtitle"><i class="fa-solid fa-sparkles"></i> visual storyteller <i class="fa-solid fa-sparkles"></i></div>
+
+    <!-- Circular progress ring -->
     <div class="spinner-wrapper">
-      <div class="spinner-ring"></div>
-      <div class="spinner-ring"></div>
-      <div class="spinner-ring"></div>
-      <div class="spinner-core"></div>
+      <svg class="progress-svg" viewBox="0 0 120 120">
+        <defs>
+          <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#8c5af0"/>
+            <stop offset="50%" stop-color="#b69aff"/>
+            <stop offset="100%" stop-color="#d4bfff"/>
+          </linearGradient>
+        </defs>
+        <circle class="progress-track-circle" cx="60" cy="60" r="54"/>
+        <circle class="progress-fill-circle" id="progressCircle" cx="60" cy="60" r="54"/>
+      </svg>
+      <div class="progress-center" id="progressPercent">0%</div>
     </div>
+
     <div class="loading-status">
       <i class="fa-solid fa-wand-magic-sparkles"></i>
       <span id="statusText">gathering stardust...</span>
     </div>
-    <div class="progress-track">
-      <div class="progress-fill" id="progressFill"></div>
-    </div>
+
     <div class="magic-quote">
       <i class="fa-solid fa-quote-left"></i>
       the magic is in the waiting, too
       <i class="fa-solid fa-quote-right"></i>
     </div>
+
     <a href="https://kimberlyangel.github.io/home.html" class="enter-button" id="enterBtn">
       <i class="fa-solid fa-wand-magic-sparkles"></i>
       click here to enter the site
@@ -196,9 +224,13 @@
 
   <script>
     (function() {
-      const REDIRECT_URL = 'https://kimberlyangel.github.io/home.html';  // ← UPDATED: full URL
-      const LOAD_DURATION = 2800;
-      const progressFill = document.getElementById('progressFill');
+      'use strict';
+
+      const LOAD_DURATION = 2200;
+      const CIRCUMFERENCE = 2 * Math.PI * 54; // 339.292
+
+      const progressCircle = document.getElementById('progressCircle');
+      const progressPercent = document.getElementById('progressPercent');
       const statusText = document.getElementById('statusText');
       const enterBtn = document.getElementById('enterBtn');
 
@@ -211,153 +243,147 @@
       ];
 
       let startTime = null;
-      let animationFrame = null;
+      let lastMsgIndex = -1;
 
       function animateProgress(timestamp) {
         if (!startTime) startTime = timestamp;
-        const elapsed = timestamp - startTime;
-        const progress = Math.min(elapsed / LOAD_DURATION, 1);
-        progressFill.style.width = (progress * 100) + '%';
+        const progress = Math.min((timestamp - startTime) / LOAD_DURATION, 1);
+
+        // Update circular fill
+        const offset = CIRCUMFERENCE * (1 - progress);
+        progressCircle.style.strokeDashoffset = offset;
+
+        // Update percentage text
+        progressPercent.textContent = Math.floor(progress * 100) + '%';
+
+        // Update status message
         const msgIndex = Math.min(Math.floor(progress * messages.length), messages.length - 1);
-        statusText.textContent = messages[msgIndex];
+        if (msgIndex !== lastMsgIndex) {
+          lastMsgIndex = msgIndex;
+          statusText.textContent = messages[msgIndex];
+        }
+
         if (progress < 1) {
-          animationFrame = requestAnimationFrame(animateProgress);
+          requestAnimationFrame(animateProgress);
         } else {
-          if (animationFrame) cancelAnimationFrame(animationFrame);
+          // Full circle reached — reveal the button
           statusText.textContent = 'ready — click below to enter';
+          progressPercent.textContent = '✓';
+          progressCircle.style.strokeDashoffset = 0;
+          enterBtn.classList.add('visible');
         }
       }
+      setTimeout(() => requestAnimationFrame(animateProgress), 200);
 
-      setTimeout(() => { animationFrame = requestAnimationFrame(animateProgress); }, 400);
-
+      /* ——— Static background stars ——— */
       const canvas = document.getElementById('loadingCanvas');
       const ctx = canvas.getContext('2d');
-      let width, height;
 
-      function resizeCanvas() {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-      }
-      window.addEventListener('resize', resizeCanvas);
-      resizeCanvas();
+      function drawBackground() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        canvas.width = w;
+        canvas.height = h;
+        ctx.clearRect(0, 0, w, h);
 
-      class Particle {
-        constructor() { this.reset(); }
-        reset() {
-          this.x = Math.random() * width;
-          this.y = Math.random() * height;
-          this.size = Math.random() * 2.2 + 0.6;
-          this.speedX = (Math.random() - 0.5) * 0.25;
-          this.speedY = (Math.random() - 0.5) * 0.25 - 0.05;
-          this.opacity = Math.random() * 0.5 + 0.1;
-          this.hue = Math.random() > 0.7 ? 270 : 260;
-        }
-        update() {
-          this.x += this.speedX; this.y += this.speedY;
-          if (this.x < 0 || this.x > width || this.y < 0 || this.y > height) this.reset();
-        }
-        draw() {
+        for (let i = 0; i < 50; i++) {
+          const x = Math.random() * w;
+          const y = Math.random() * h;
+          const r = Math.random() * 1.5 + 0.4;
+          const o = Math.random() * 0.4 + 0.1;
           ctx.beginPath();
-          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-          ctx.fillStyle = `hsla(${this.hue}, 70%, 80%, ${this.opacity})`;
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fillStyle = `hsla(265, 70%, 82%, ${o})`;
           ctx.fill();
         }
-      }
-
-      class Sparkle {
-        constructor() { this.reset(); }
-        reset() {
-          this.x = Math.random() * width;
-          this.y = Math.random() * height;
-          this.size = Math.random() * 8 + 3;
-          this.maxOpacity = Math.random() * 0.4 + 0.15;
-          this.opacity = 0; this.fadeIn = true;
-          this.fadeSpeed = Math.random() * 0.01 + 0.005;
-          this.rotation = Math.random() * Math.PI;
-          this.color = Math.random() > 0.3 ? 'rgba(210, 190, 255,' : 'rgba(245, 240, 255,';
-        }
-        update() {
-          if (this.fadeIn) {
-            this.opacity += this.fadeSpeed;
-            if (this.opacity >= this.maxOpacity) this.fadeIn = false;
-          } else {
-            this.opacity -= this.fadeSpeed;
-            if (this.opacity <= 0) this.reset();
-          }
-        }
-        draw() {
-          if (this.opacity <= 0) return;
-          ctx.save(); ctx.translate(this.x, this.y); ctx.rotate(this.rotation);
-          const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, this.size * 0.9);
-          grad.addColorStop(0, `${this.color} ${this.opacity})`);
-          grad.addColorStop(1, `${this.color} 0)`);
-          ctx.fillStyle = grad;
-          ctx.beginPath(); ctx.arc(0, 0, this.size * 0.9, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = `${this.color} ${this.opacity * 0.9})`;
-          ctx.lineWidth = 1;
+        for (let i = 0; i < 8; i++) {
+          const x = Math.random() * w;
+          const y = Math.random() * h;
+          const s = Math.random() * 4 + 2;
+          const o = Math.random() * 0.25 + 0.1;
+          ctx.strokeStyle = `hsla(270, 80%, 88%, ${o})`;
+          ctx.lineWidth = 0.8;
           ctx.beginPath();
-          ctx.moveTo(-this.size, 0); ctx.lineTo(this.size, 0);
-          ctx.moveTo(0, -this.size); ctx.lineTo(0, this.size);
+          ctx.moveTo(x - s, y); ctx.lineTo(x + s, y);
+          ctx.moveTo(x, y - s); ctx.lineTo(x, y + s);
           ctx.stroke();
-          ctx.restore();
         }
       }
+      drawBackground();
 
-      const particles = [];
-      const sparkles = [];
-      for (let i = 0; i < 55; i++) particles.push(new Particle());
-      for (let i = 0; i < 22; i++) sparkles.push(new Sparkle());
-
-      function animateParticles() {
-        ctx.clearRect(0, 0, width, height);
-        particles.forEach(p => { p.update(); p.draw(); });
-        sparkles.forEach(s => { s.update(); s.draw(); });
-        requestAnimationFrame(animateParticles);
-      }
-      animateParticles();
-
-      enterBtn.addEventListener('click', function(e) {
-        statusText.textContent = 'entering the gallery...';
-        // Optional: redirect after a short delay for visual feedback
-        // e.preventDefault(); // Uncomment if you want to control redirect timing
-        // setTimeout(() => { window.location.href = REDIRECT_URL; }, 300);
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(drawBackground, 200);
       });
 
-      (function startRainbowCursor() {
-        const ccanvas = document.getElementById("cursor-canvas");
-        const cctx = ccanvas.getContext("2d");
-        let cursorParticles = [], mouseX = 0, mouseY = 0, hue = 0;
-        function resize() { ccanvas.width = window.innerWidth; ccanvas.height = window.innerHeight; }
-        window.addEventListener("resize", resize); resize();
-        window.addEventListener("mousemove", (e) => {
-          mouseX = e.clientX; mouseY = e.clientY;
-          for (let i = 0; i < 3; i++) {
-            hue = (hue + 6) % 360;
-            cursorParticles.push({
-              x: mouseX + (Math.random() - 0.5) * 12, y: mouseY + (Math.random() - 0.5) * 12,
-              vx: (Math.random() - 0.5) * 1.8, vy: (Math.random() - 0.5) * 1.8 + 0.5,
-              radius: 2 + Math.random() * 3.5, hue: hue, alpha: 1, life: 0, maxLife: 30 + Math.random() * 25
-            });
-          }
+      /* ——— Lightweight rainbow cursor ——— */
+      const ccanvas = document.getElementById('cursor-canvas');
+      const cctx = ccanvas.getContext('2d');
+
+      let cursorW, cursorH;
+      function sizeCursor() {
+        cursorW = window.innerWidth;
+        cursorH = window.innerHeight;
+        ccanvas.width = cursorW;
+        ccanvas.height = cursorH;
+      }
+      sizeCursor();
+      window.addEventListener('resize', sizeCursor);
+
+      const MAX_PARTICLES = 30;
+      let particles = [];
+      let hue = 0;
+      let animating = false;
+
+      window.addEventListener('pointermove', (e) => {
+        if (particles.length >= MAX_PARTICLES) return;
+        hue = (hue + 8) % 360;
+        particles.push({
+          x: e.clientX, y: e.clientY,
+          vx: (Math.random() - 0.5) * 1.2,
+          vy: (Math.random() - 0.5) * 1.2 + 0.3,
+          r: 2 + Math.random() * 2.5,
+          hue, alpha: 1, life: 0, maxLife: 20 + Math.random() * 15
         });
-        function frame() {
-          cctx.clearRect(0, 0, ccanvas.width, ccanvas.height);
-          for (let i = cursorParticles.length - 1; i >= 0; i--) {
-            const p = cursorParticles[i]; p.life++; p.x += p.vx; p.y += p.vy;
-            p.vy += 0.05; p.vx *= 0.98; p.vy *= 0.98;
-            p.alpha = 1 - p.life / p.maxLife; p.radius *= 0.985;
-            if (p.life >= p.maxLife || p.alpha <= 0.02 || p.radius < 0.2) { cursorParticles.splice(i, 1); continue; }
-            cctx.save(); cctx.beginPath();
-            cctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-            cctx.fillStyle = `hsla(${p.hue}, 100%, 65%, ${p.alpha * 0.9})`;
-            cctx.shadowColor = `hsla(${p.hue}, 100%, 70%, 0.8)`; cctx.shadowBlur = 12;
-            cctx.fill(); cctx.restore();
+        if (!animating) { animating = true; requestAnimationFrame(cursorFrame); }
+      }, { passive: true });
+
+      function cursorFrame() {
+        cctx.clearRect(0, 0, cursorW, cursorH);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.life++;
+          p.x += p.vx; p.y += p.vy;
+          p.vy += 0.04;
+          p.alpha = 1 - p.life / p.maxLife;
+          p.r *= 0.985;
+          if (p.life >= p.maxLife || p.alpha <= 0.02 || p.r < 0.2) {
+            particles.splice(i, 1);
+            continue;
           }
-          requestAnimationFrame(frame);
+          cctx.beginPath();
+          cctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          cctx.fillStyle = `hsla(${p.hue}, 100%, 65%, ${p.alpha * 0.85})`;
+          cctx.fill();
         }
-        frame();
-      })();
+        if (particles.length > 0) {
+          requestAnimationFrame(cursorFrame);
+        } else {
+          animating = false;
+        }
+      }
+
+      /* ——— Enter button ——— */
+      enterBtn.addEventListener('click', function() {
+        statusText.textContent = 'entering the gallery...';
+      });
+
     })();
   </script>
+    <iframe id="bg-music-iframe"
+    src="https://www.youtube.com/embed/nm4e7O-PSSg?autoplay=1&loop=1&playlist=nm4e7O-PSSg&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&mute=0"
+    allow="autoplay; encrypted-media" title="Background music"></iframe>
+</body>
 </body>
 </html>
