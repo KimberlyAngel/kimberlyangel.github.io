@@ -684,7 +684,101 @@ I'm fucked up.
 
 })();
 </script>
+  <!-- NEW: recovered chat log -->
+    <section class="panel" aria-label="Recovered chat log">
+      <div class="panel-head">
+        <span>/// recovered sms.log</span>
+        <span>3:54 PM</span>
+      </div>
+      <div class="controls">
+        <button id="copyChat">Copy chat</button>
+      </div>
+      <div class="rule"></div>
 
+      <div class="chat-header">
+        <div class="avatar">KA</div>
+        <div class="who">
+          <strong>Kimberly Angel</strong>
+          <span>mobile · (478) 258-5870</span>
+        </div>
+      </div>
+
+      <div class="chatlog" id="chatlog">
+        <div class="msg them">My oldest jst daughter literally tried to kill herself last week but I'm supposed to feel like your shit is my fault??!</div>
+        <div class="msg me">GO AWAY</div>
+        <div class="msg them">I did
+You keep contacting me and trying to exploit my name which idgaf about bc God will handle that.</div>
+        <div class="msg me">FUCK GOD</div>
+        <div class="msg them">I got way bigger fish to try
+That's your problem right there</div>
+        <div class="msg me">your shit is my fault because you pretended to fucking care</div>
+        <div class="msg them">Do not contact me anymore. I haven't even seen you in over a month so whatever you're dealing with has nothing to do with me at all. My kids need me. If you can't respect that which you've proven that you don't then I don't need you in my life so I started to function accordingly.</div>
+        <div class="msg me">wow</div>
+        <div class="msg them">Bye. Do not contact me anymore. I mean that shit.</div>
+        <div class="msg me">whore<span class="meta">3:54 PM</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">CLUMSYLULZ // END OF TRANSMISSION<br><span id="year"></span> · KEEP THE SIGNAL ALIVE</footer>
+</div>
+<script>
+(() => {
+  "use strict";
+  const clock = document.getElementById("clock");
+  const year = document.getElementById("year");
+  const lyrics = document.getElementById("lyrics");
+  const toggle = document.getElementById("toggle");
+  let effectsOn = true;
+  const updateClock = () => {
+    const d = new Date();
+    clock.textContent = [d.getHours(), d.getMinutes(), d.getSeconds()]
+      .map(n => String(n).padStart(2, "0")).join(":");
+  };
+  updateClock();
+  year.textContent = new Date().getFullYear();
+  const clockTimer = window.setInterval(updateClock, 1000);
+
+  toggle.addEventListener("click", () => {
+    effectsOn = !effectsOn;
+    document.body.style.setProperty("--scan-opacity", effectsOn ? ".32" : "0");
+    document.body.classList.toggle("effects-off", !effectsOn);
+    toggle.textContent = effectsOn ? "Pause effects" : "Resume effects";
+    document.body.style.setProperty("animation-play-state", effectsOn ? "running" : "paused");
+    document.querySelector("h1").style.animationPlayState = effectsOn ? "running" : "paused";
+    document.body.style.setProperty("--unused", String(clockTimer));
+  });
+
+  document.getElementById("copy").addEventListener("click", async () => {
+    const text = lyrics.innerText;
+    const button = document.getElementById("copy");
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = "Copied";
+    } catch {
+      button.textContent = "Clipboard unavailable";
+    }
+    window.setTimeout(() => button.textContent = "Copy lyrics", 1800);
+  });
+  document.getElementById("top").addEventListener("click", () => {
+    window.scrollTo({top: 0, behavior: "smooth"});
+  });
+
+  // NEW: copy chat button
+  document.getElementById("copyChat").addEventListener("click", async () => {
+    const chat = document.getElementById("chatlog");
+    const text = Array.from(chat.querySelectorAll(".msg")).map(m => m.textContent.trim()).join("\n\n");
+    const button = document.getElementById("copyChat");
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = "Copied";
+    } catch {
+      button.textContent = "Clipboard unavailable";
+    }
+    window.setTimeout(() => button.textContent = "Copy chat", 1800);
+  });
+})();
+</script>
 </body>
 </html>
  
